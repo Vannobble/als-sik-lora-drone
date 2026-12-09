@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "version": "VAL-PROT-001",
+  "status": "locked_before_eval_run_3",
+  "locked_on": "2026-11-17",
+  "config_id": "sik433-v2",
+  "user_decision": "Pengguna (17 Nov 2026): validasi memakai eval 1 (rekaman penuh) + 1 run baru 18 Nov; eval 2 diulang karena gagal prosedur; jendela EVAL-WIN-001 tidak dipakai.",
+  "locked_inputs": {
+    "hard_floor": "field_test/hard_floor_operasional_v2.json (HF-OPS-002)",
+    "parameters": "field_test/parameter_als_v2.json (PARAM-OPS-001)",
+    "t0": "T0-ANN-001 (field_test/t0_annotation_v2.json), diterapkan mekanis",
+    "warmup": "EVAL-PROT-001 / PARAM-OPS-001 warmup_rule"
+  },
+  "rules": {
+    "first_lost": "LOST pertama = event HEARTBEAT_LOST pertama dengan effective_elapsed_s >= mark move pertama, berapa pun lama outage-nya. LOST sebelum move pertama (di 0 m) tidak dipakai sebagai LOST pertama.",
+    "lost_point": "Titik hold yang sedang berlangsung saat LOST; bila sedang bergerak, titik hold yang dituju (mark hold berikutnya).",
+    "t0": "elapsed_s mark hold terakhir sebelum LOST pertama dengan jarak berbeda dari titik LOST. Bila titik LOST adalah titik jauh pertama (mis. 200 m langsung dari 0 m), t0 jatuh di 0 m dan dicatat sebagai batasan.",
+    "recording_span": "Rekaman penuh (0 -> ... -> 0 m); tidak ada pemotongan jendela.",
+    "categories": "FP_NORMAL (< move pertama), DINI ([move, t0)), TARGET ([t0, LOST)), TELAT (>= LOST), MISS (tidak terpicu), NO_LOST (tidak ada LOST sesudah move).",
+    "no_retuning": "Hasil validasi tidak dipakai untuk mengubah HF/parameter/aturan ini."
+  },
+  "run_exclusion_rule": "Run dibuang hanya karena kegagalan prosedur (catu daya, recorder tidak ditutup, jalur GCS mati) yang terdokumentasi, bukan karena hasil kategori. Run yang dibuang tetap disebut di naskah.",
+  "procedure_next_run": [
+    "Laptop GCS terisi penuh / memakai charger atau powerbank.",
+    "Tunggu di 0 m minimal 2-3 menit sesudah Mission Planner tersambung stabil sebelum mark move pertama.",
+    "Skenario sama dengan run pengembangan 2-3 dan eval 1: 0 -> 200 -> langkah 10 m sampai 300 -> kembali 200 -> 0 m, dengan mark hold/move.",
+    "Tutup recorder normal (summary.json terbentuk)."
+  ],
+  "validation_sessions": [
+    {
+      "session": "20261117_210914_304614",
+      "label": "eval 1",
+      "status": "used",
+      "sha256": {
+        "samples.csv": "788ee4872f4ac9767209db5cbf31e6f11dc5127d6dcff4ed2bb53ef24148d63d",
+        "events.jsonl": "1b71c857672f619049d6a771d5118ba404b4857e1206d0ef16e1bbdc1ece514e",
+        "heartbeat_events.jsonl": "55cdaacb5780761fc38c3f128292fdabd3d323e2e42d9dee35af2dada283d14f",
+        "metadata.json": "40d828b3586cb01abf6c55ef953ed4c880ebccb3ac129ded282898b9fc98eb7f"
+      }
+    },
+    {
+      "session": "20261117_215339_733781",
+      "label": "eval 2 (gagal)",
+      "status": "excluded_procedure_failure",
+      "reason": "Laptop GCS mati (baterai) saat balik 200->0 m; recorder tidak ditutup normal (tanpa summary.json). Diulang 18 Nov 2026. Hasil replay sebelumnya tetap diarsipkan di results/validation_v2_eval_v1/.",
+      "sha256": {
+        "samples.csv": "cac0be58ddacb8641d834939118439c78e4744b437fcadad550efe633c46b0b4",
+        "events.jsonl": "93eec727f2c5f3ce8312456e371cc80abbb8f303994e1763565f9d8138052983",
+        "heartbeat_events.jsonl": "0e66e091123a5f6da5abceb7fd6ce3bdf953d85e6a5f4ca3d68f67f73c5a9190",
+        "metadata.json": "7f734131215ee9ec91585579b888c5fdb682474f1699f9c724fa84379c9b33e1"
+      }
+    },
+    {
+      "session": "20261118_201549_025715",
+      "label": "eval 3 run 20:15 (gagal)",
+      "status": "excluded_procedure_failure",
+      "reason": "Radio SiK sisi UAV restart di tengah run (serial diam 1.385-1.723 s, rxerrors/fixed reset ke 0, seq RADIO_STATUS mulai ulang) dan data berhenti sejak 2.514 s; di 0 m Mission Planner tidak tersambung sampai Pixhawk di-power cycle (keterangan operator). Dibuang atas keputusan pengguna 18 Nov 2026. Analisis diarsipkan di results/eval3_analisis_20261118/.",
+      "sha256": {
+        "samples.csv": "46acaa1a77910a8bca09ad123b134e0c8692bbd188c2c21b004e5f616e0261dc",
+        "events.jsonl": "529de45fc5595a5df797cc16c55a69b83a88677635472a1f09640a9f38931c26",
+        "heartbeat_events.jsonl": "28a83890853ce692c71d341d04bf27b392c362e14e37756e80f518913b73931c",
+        "metadata.json": "7b9bcbfc90ceb89b8bbb3bd8af63c081037ff47ac2558cdd5e9ca1d2dc97e48b"
+      }
+    },
+    {
+      "session": "20261118_212420_939770",
+      "label": "eval 3 (pengganti eval 2; run evaluasi kedua yang dipakai)",
+      "status": "used",
+      "sha256": {
+        "samples.csv": "5efccdea2fc57c5cc3ea575bccd6037788afef66404aaac61815a28b6bfbfd0e",
+        "events.jsonl": "07bdcd78e3bb53f45f8845cdad0f0b336027b1fde66a22a7621dc6a13f593623",
+        "heartbeat_events.jsonl": "e4c1162ce6eb071be9876f1c912ecb9c92366d961886f75aa05b3d47381194fb",
+        "metadata.json": "ab83ccc998dde681e62cb217af0fe282592c85de899a1de6663372b03879f3ca"
+      }
+    }
+  ],
+  "development_check": [
+    "20261116_193158_003208",
+    "20261116_203018_895149",
+    "20261116_211914_807600"
+  ],
+  "user_decision_2026-11-18": "Pengguna (18 Nov 2026): run 21:24 (20261118_212420_939770) dipakai, run 20:15 dibuang; validasi = 2 run (eval 1 + run 21:24)."
+}

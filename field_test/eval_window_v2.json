@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "version": "EVAL-WIN-001",
+  "status": "superseded_not_used",
+  "decided_on": "2026-11-17",
+  "config_id": "sik433-v2",
+  "decision": "Pengguna: evaluasi memakai lintasan 0->200->300->200 m saja.",
+  "rule": "Jendela evaluasi = awal rekaman sampai mark move terakhir dari 200 m (awal perjalanan balik 200->0 m). Diterapkan sama pada kedua run evaluasi.",
+  "reason": "Run evaluasi 2 terpotong saat balik 200->0 m karena laptop GCS kehabisan baterai (penyebab non-RF). Segmen balik tidak dipakai di kedua run agar setara.",
+  "not_done": "Tidak ada sampel yang ditambah, diubah, atau diekstrapolasi. Data mentah tidak diubah.",
+  "stored_as": "Anotasi terpisah; salinan berjendela di field_test/results/validation_v2_eval_v1/input/",
+  "sessions": [
+    {
+      "session": "20261117_210914_304614",
+      "window_start_elapsed_s": 0.0,
+      "window_end_elapsed_s": 2271.423507129,
+      "end_mark_created_at": "2026-11-17T21:47:05.733102+07:00",
+      "end_mark_note": "akan kembali ke 0 meter",
+      "reason": "Lengkap; batas = mark move dari 200 m (awal balik 200->0 m).",
+      "sha256": {
+        "samples.csv": "788ee4872f4ac9767209db5cbf31e6f11dc5127d6dcff4ed2bb53ef24148d63d",
+        "events.jsonl": "1b71c857672f619049d6a771d5118ba404b4857e1206d0ef16e1bbdc1ece514e",
+        "heartbeat_events.jsonl": "55cdaacb5780761fc38c3f128292fdabd3d323e2e42d9dee35af2dada283d14f",
+        "metadata.json": "40d828b3586cb01abf6c55ef953ed4c880ebccb3ac129ded282898b9fc98eb7f"
+      }
+    },
+    {
+      "session": "20261117_215339_733781",
+      "window_start_elapsed_s": 0.0,
+      "window_end_elapsed_s": 2209.2842066340004,
+      "end_mark_created_at": "2026-11-17T22:30:29.020570+07:00",
+      "end_mark_note": "kembali ke titik 0 meter",
+      "reason": "Laptop GCS mati saat balik 200->0 m (heartbeat terakhir 2327,65 s; REMRSSI 0 mulai +-2329 s). Batas sama secara mekanis = mark move dari 200 m.",
+      "sha256": {
+        "samples.csv": "cac0be58ddacb8641d834939118439c78e4744b437fcadad550efe633c46b0b4",
+        "events.jsonl": "93eec727f2c5f3ce8312456e371cc80abbb8f303994e1763565f9d8138052983",
+        "heartbeat_events.jsonl": "0e66e091123a5f6da5abceb7fd6ce3bdf953d85e6a5f4ca3d68f67f73c5a9190",
+        "metadata.json": "7f734131215ee9ec91585579b888c5fdb682474f1699f9c724fa84379c9b33e1"
+      }
+    }
+  ],
+  "superseded_by": "VAL-PROT-001 (field_test/validation_protocol_v2.json): eval 1 dipakai rekaman penuh, eval 2 diulang."
+}

@@ -1,0 +1,85 @@
+{
+  "elapsed_s": 1379.73375699,
+  "radio_type": "RADIO_STATUS",
+  "selected_source": [
+    51,
+    68
+  ],
+  "samples": 1229,
+  "valid_radio_samples": 1229,
+  "messages": {
+    "RADIO": 1227,
+    "RADIO_STATUS": 1229,
+    "HEARTBEAT": 2091,
+    "COMMAND_LONG": 97,
+    "AUTOPILOT_VERSION_REQUEST": 51,
+    "REQUEST_DATA_STREAM": 619,
+    "TIMESYNC": 91
+  },
+  "sources": {
+    "51:68:RADIO": 1227,
+    "51:68:RADIO_STATUS": 1229,
+    "255:190:HEARTBEAT": 2091,
+    "255:190:COMMAND_LONG": 97,
+    "255:190:AUTOPILOT_VERSION_REQUEST": 51,
+    "255:190:REQUEST_DATA_STREAM": 619,
+    "255:190:TIMESYNC": 91
+  },
+  "bad_data": 182,
+  "unknown": 4,
+  "invalid_radio": 0,
+  "parser_errors": 0,
+  "last_radio_age_s": 0.021678203000192298,
+  "last_values": {
+    "rssi": 205.0,
+    "remrssi": 183.0,
+    "noise": 73.0,
+    "remnoise": 54.0,
+    "snr_local": 132.0,
+    "snr_remote": 129.0,
+    "snr_local_est_db": 69.47368421052632,
+    "snr_remote_est_db": 67.89473684210526
+  },
+  "last_invalid_reason": "",
+  "last_valid_radio_age_s": 0.021678203000192298,
+  "heartbeat": {
+    "status": "CONNECTED",
+    "source": [
+      255,
+      190
+    ],
+    "timeout_s": 5.0,
+    "duplicate_window_s": 0.25,
+    "age_s": 1.1644265720001385,
+    "first_heartbeat_elapsed_s": 1.352568409000014,
+    "last_heartbeat_elapsed_s": 1378.569330418,
+    "matched_messages": 2091,
+    "accepted_messages": 2091,
+    "duplicate_messages": 0,
+    "ignored_messages": 0,
+    "loss_episodes": 17,
+    "recoveries": 17,
+    "gap_stats_s": {
+      "n": 2090,
+      "min": 0.0003198229999270552,
+      "p05": 0.0014619429999299881,
+      "median": 0.4112423144999866,
+      "p95": 1.4225342936000174,
+      "max": 103.14673880899988,
+      "mean": 0.6589553885210526
+    },
+    "active_outage_after_timeout_s": null
+  },
+  "max_radio_gap_s": 3.9806287959997917,
+  "ended_at": "2026-11-16T19:54:57.743503+07:00",
+  "error": null,
+  "radio_gap_stats_s": {
+    "n": 1228,
+    "min": 0.10169211100003395,
+    "p05": 0.7154973724497381,
+    "median": 1.0215196905000425,
+    "p95": 2.0425991206499816,
+    "max": 3.9806287959997917,
+    "mean": 1.1229469645358305
+  }
+}

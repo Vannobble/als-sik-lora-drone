@@ -1,0 +1,22 @@
+# Lingkungan Python dan cache lokal
+/venv/
+/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Kredensial dan konfigurasi rahasia lokal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+
+# Dokumen proposal/laporan berada di cadangan dokumen terpisah.
+/*.docx
+/*.pdf
+
+# Rekaman, logs, dan hasil analisis sengaja disertakan untuk cadangan penelitian.

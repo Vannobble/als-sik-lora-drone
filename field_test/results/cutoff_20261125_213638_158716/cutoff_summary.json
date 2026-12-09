@@ -1,0 +1,230 @@
+{
+  "session": "20261125_213638_158716",
+  "tlog": [
+    "logs/uji2_20261125/ujt_trial209/2026-11-25 21-35-55.tlog"
+  ],
+  "sync": "field_test/results/sync_20261125_213638_158716/sync_summary.json",
+  "trial": "209",
+  "rule": {
+    "min_cutoff_s": 10.0,
+    "tlog_timeout_s": 5.0,
+    "pi_lost_time": "effective_elapsed_s (last heartbeat + timeout)",
+    "first": "putus pertama yang mulai >= mark move pertama"
+  },
+  "uav_sysid": 1,
+  "move_s": 149.70648047000032,
+  "session_end_s": 1108.98876603,
+  "n_tlog_msgs": 62564,
+  "n_uav_msgs_in_session": 40386,
+  "clock": {
+    "offset_s": 1795617397.9967575,
+    "drift_ppm": -15.867901736248129,
+    "sync_span_s": [
+      357.505,
+      1108.325
+    ],
+    "resid_abs_median_ms": 2.5496482849121094,
+    "resid_abs_max_ms": 9.78541374206543,
+    "note": "ketidakpastian pemetaan tlog->Pi ≈ resid sinkron + jitter tetap Uno/USB (tidak terukur terpisah)"
+  },
+  "first_cutoff": {
+    "start_s": 594.5706636332988,
+    "duration_s": 14.30585739554158,
+    "censored": false,
+    "pi_lost_start_s": 560.3406578160002,
+    "tlog_gap_start_s": 594.5706636332988,
+    "extrapolated": false
+  },
+  "n_cutoffs": 2,
+  "cutoffs": [
+    {
+      "start": 594.5706636332988,
+      "end": 608.8765210288403,
+      "duration_s": 14.30585739554158,
+      "censored": false,
+      "pi_lost_start": 560.3406578160002,
+      "tlog_gap_start": 594.5706636332988
+    },
+    {
+      "start": 627.8808073305786,
+      "end": 748.181632538248,
+      "duration_s": 120.30082520766939,
+      "censored": false,
+      "pi_lost_start": 560.3406578160002,
+      "tlog_gap_start": 627.8808073305786
+    }
+  ],
+  "pi_lost_episodes": [
+    {
+      "pi_lost_start": 439.46188484400045,
+      "pi_lost_end": 440.27490326300085,
+      "pi_lost_duration_s": 0.8130184190004002,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 454.25023797200083,
+      "pi_lost_end": 457.5115738840004,
+      "pi_lost_duration_s": 3.261335911999595,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 470.54937920700013,
+      "pi_lost_end": 471.3653586240007,
+      "pi_lost_duration_s": 0.8159794170005625,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 477.2945445150008,
+      "pi_lost_end": 477.50670303100014,
+      "pi_lost_duration_s": 0.21215851599936286,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 510.46736970500024,
+      "pi_lost_end": 512.4276381570007,
+      "pi_lost_duration_s": 1.9602684520004914,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 520.2972541940007,
+      "pi_lost_end": 555.3406578160002,
+      "pi_lost_duration_s": 35.04340362199946,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 560.3406578160002,
+      "pi_lost_end": 779.3352756820004,
+      "pi_lost_duration_s": 218.99461786600023,
+      "pi_censored": false,
+      "overlap_start": 627.8808073305786,
+      "overlap_duration_s": 120.30082520766939,
+      "overlap_censored": false,
+      "after_move": true,
+      "reason": "PUTUS"
+    },
+    {
+      "pi_lost_start": 799.3400052940005,
+      "pi_lost_end": 800.3666761470004,
+      "pi_lost_duration_s": 1.026670852999814,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 807.4131062050001,
+      "pi_lost_end": 807.6270139620001,
+      "pi_lost_duration_s": 0.2139077570000154,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 815.5017055910002,
+      "pi_lost_end": 817.5695029070002,
+      "pi_lost_duration_s": 2.0677973159999965,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 822.5695029070002,
+      "pi_lost_end": 824.305325544,
+      "pi_lost_duration_s": 1.7358226369997283,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 834.8289227270006,
+      "pi_lost_end": 840.3310061120001,
+      "pi_lost_duration_s": 5.502083384999423,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 848.4036830360001,
+      "pi_lost_end": 849.3227970610005,
+      "pi_lost_duration_s": 0.9191140250004537,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    }
+  ],
+  "tlog_gaps": [
+    {
+      "start": 574.3066830860499,
+      "end": 579.4745823900923,
+      "censored": false
+    },
+    {
+      "start": 589.2387439954125,
+      "end": 589.4952904566175,
+      "censored": false
+    },
+    {
+      "start": 594.5706636332988,
+      "end": 608.8765210288403,
+      "censored": false
+    },
+    {
+      "start": 616.2288554230936,
+      "end": 622.8808073305786,
+      "censored": false
+    },
+    {
+      "start": 627.8808073305786,
+      "end": 748.181632538248,
+      "censored": false
+    }
+  ],
+  "warnings": []
+}

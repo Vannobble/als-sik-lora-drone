@@ -1,0 +1,53 @@
+{
+  "rx": "logs/uji2_20261125/ujt_trial209/rx_uji2_runtesfixjalancepat.csv",
+  "tx": "field_test/data/20261125_213638_158716/lora_tx.csv",
+  "toa_s": 0.659456,
+  "rx_log": {
+    "lines": {
+      "BOOT": 1,
+      "#": 3,
+      "STAT": 227,
+      "RX": 746,
+      "RXERR": 5
+    },
+    "host_clock_step_s": 0.010541200637817383,
+    "host_clock_step_warning": false
+  },
+  "n_rx_lines": 746,
+  "n_rx_invalid": 0,
+  "trials": {
+    "209": {
+      "offset_s": 1795617397.9967575,
+      "drift_ppm": -15.867901736248129,
+      "toa_s": 0.659456,
+      "n": 746,
+      "n_used": 746,
+      "outliers": 0,
+      "t_tx_span_s": [
+        357.505,
+        1108.325
+      ],
+      "resid_abs_median_ms": 2.5496482849121094,
+      "resid_abs_max_ms": 9.78541374206543,
+      "n_rx_unique": 746,
+      "n_rx_duplicate": 0,
+      "seq_range": [
+        0,
+        751
+      ],
+      "n_tx": 752,
+      "tx_rows_malformed": 0,
+      "rx_not_in_tx": [],
+      "payload_mismatch": [],
+      "missing_seq": [
+        6,
+        249,
+        268,
+        314,
+        316,
+        361
+      ]
+    }
+  },
+  "model": "h_rx = t_tx + ToA + offset + drift*t_tx; ε Uno/Serial/USB masuk offset"
+}

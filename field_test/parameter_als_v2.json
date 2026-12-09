@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "version": "PARAM-OPS-001",
+  "status": "locked_before_validation",
+  "locked_on": "2026-11-16",
+  "config_id": "sik433-v2",
+  "user_decision": "Pengguna menyetujui aturan pemilihan, t0 T0-ANN-001 dan C-AND β 0,10 (16 Nov 2026).",
+  "development_sessions": [
+    "20261116_193158_003208",
+    "20261116_203018_895149",
+    "20261116_211914_807600"
+  ],
+  "hard_floor": {
+    "file": "field_test/hard_floor_operasional_v2.json",
+    "version": "HF-OPS-002",
+    "sha256": "cd6ca2ae09eec6a17ffe2e006d01b092e4628513c9e161611f8543b33207e84f"
+  },
+  "t0": {
+    "file": "field_test/t0_annotation_v2.json",
+    "version": "T0-ANN-001",
+    "sha256": "0158f31808a88885d9c8a8f31f58dbe2c0fe683c7629e891ab37eac210ee2461"
+  },
+  "ofat": {
+    "reference": {
+      "alpha": 0.125,
+      "beta": 0.25,
+      "u": 4.0
+    },
+    "alpha": [
+      0.05,
+      0.1,
+      0.125,
+      0.2
+    ],
+    "beta": [
+      0.1,
+      0.2,
+      0.25
+    ],
+    "u": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "unique_sets": 9,
+    "source": "field_test/results/sweep_ofat_v2_dev_v1/"
+  },
+  "selection_rule": [
+    "Wajib 0 false positive (evaluasi normal 0 m) dan 0 miss (tidak terpicu sebelum LOST pertama) di semua run pengembangan.",
+    "Lalu jumlah run TARGET [t0, LOST pertama) terbanyak.",
+    "Lalu jumlah DINI (sesudah move, sebelum t0) tersedikit.",
+    "Lalu rata-rata |t_trigger - t0| terkecil.",
+    "Jika tidak ada yang lolos syarat 1: memakai referensi proposal 0,125/0,25/4.",
+    "Hasil seri identik: pilih set yang mempertahankan α referensi."
+  ],
+  "warmup_rule": "EVAL-PROT-001: blok dekat awal = sampel RF valid sejak HEARTBEAT_CONNECTED sampai mark move pertama; floor(N/2) warm-up (update tanpa trigger), sisanya evaluasi normal; --baseline-seconds = elapsed sampel ke-floor(N/2).",
+  "categories": {
+    "FP_NORMAL": "trigger di evaluasi normal 0 m",
+    "DINI": "sesudah move pertama, sebelum t0",
+    "TARGET": "[t0, LOST pertama)",
+    "TELAT": ">= LOST pertama",
+    "MISS": "tidak terpicu"
+  },
+  "metrics": [
+    "false positive",
+    "miss",
+    "detection latency t_trigger - t0",
+    "lead time ke LOST pertama (pelengkap)",
+    "switching/total latency fisik: belum ada output LoRa"
+  ],
+  "configurations": {
+    "A-OR": {
+      "mode": "A",
+      "combination": "OR",
+      "alpha": 0.125,
+      "beta": 0.25,
+      "u": 4.0,
+      "uses_ewma": true,
+      "uses_floor": false,
+      "basis": "Tidak ada set OFAT yang lolos 0 FP + 0 miss; memakai referensi proposal.",
+      "dev_results": [
+        {
+          "session": "20261116_193158_003208",
+          "trigger_s": 68.79,
+          "category": "FP_NORMAL",
+          "t_minus_t0_s": -690.1
+        },
+        {
+          "session": "20261116_203018_895149",
+          "trigger_s": 206.42,
+          "category": "FP_NORMAL",
+          "t_minus_t0_s": -347.1
+        },
+        {
+          "session": "20261116_211914_807600",
+          "trigger_s": 115.6,
+          "category": "FP_NORMAL",
+          "t_minus_t0_s": -263.6
+        }
+      ]
+    },
+    "A-AND": {
+      "mode": "A",
+      "combination": "AND",
+      "alpha": 0.125,
+      "beta": 0.25,
+      "u": 4.0,
+      "uses_ewma": true,
+      "uses_floor": false,
+      "basis": "Tidak ada set OFAT yang lolos 0 FP + 0 miss; memakai referensi proposal.",
+      "dev_results": [
+        {
+          "session": "20261116_193158_003208",
+          "trigger_s": 90.7,
+          "category": "FP_NORMAL",
+          "t_minus_t0_s": -668.2
+        },
+        {
+          "session": "20261116_203018_895149",
+          "trigger_s": 301.31,
+          "category": "DINI",
+          "t_minus_t0_s": -252.2
+        },
+        {
+          "session": "20261116_211914_807600",
+          "trigger_s": 203.6,
+          "category": "DINI",
+          "t_minus_t0_s": -175.6
+        }
+      ]
+    },
+    "A-MAJORITY": {
+      "mode": "A",
+      "combination": "MAJORITY",
+      "alpha": 0.125,
+      "beta": 0.25,
+      "u": 4.0,
+      "uses_ewma": true,
+      "uses_floor": false,
+      "basis": "Tidak ada set OFAT yang lolos 0 FP + 0 miss; memakai referensi proposal.",
+      "dev_results": [
+        {
+          "session": "20261116_193158_003208",
+          "trigger_s": 69.82,
+          "category": "FP_NORMAL",
+          "t_minus_t0_s": -689.1
+        },
+        {
+          "session": "20261116_203018_895149",
+          "trigger_s": 301.31,
+          "category": "DINI",
+          "t_minus_t0_s": -252.2
+        },
+        {
+          "session": "20261116_211914_807600",
+          "trigger_s": 203.6,
+          "category": "DINI",
+          "t_minus_t0_s": -175.6
+        }
+      ]
+    },
+    "B-OR": {
+      "mode": "B",
+      "combination": "OR",
+      "uses_ewma": false,
+      "uses_floor": true,
+      "basis": "Mode B tidak memakai α/β/u.",
+      "dev_results": [
+        {
+          "session": "20261116_193158_003208",
+          "trigger_s": 329.78,
+          "category": "DINI",
+          "t_minus_t0_s": -429.1
+        },
+        {
+          "session": "20261116_203018_895149",
+          "trigger_s": 439.34,
+          "category": "DINI",
+          "t_minus_t0_s": -114.2
+        },
+        {
+          "session": "20261116_211914_807600",
+          "trigger_s": 324.59,
+          "category": "DINI",
+          "t_minus_t0_s": -54.6
+        }
+      ]
+    },
+    "B-AND": {
+      "mode": "B",
+      "combination": "AND",
+      "uses_ewma": false,
+      "uses_floor": true,
+      "basis": "Mode B tidak memakai α/β/u.",
+      "dev_results": [
+        {
+          "session": "20261116_193158_003208",
+          "trigger_s": 721.99,
+          "category": "DINI",
+          "t_minus_t0_s": -36.9
+        },
+        {
+          "session": "20261116_203018_895149",
+          "trigger_s": 652.32,
+          "category": "TARGET",
+          "t_minus_t0_s": 98.8
+        },
+        {
+          "session": "20261116_211914_807600",
+          "trigger_s": 355.6,
+          "category": "DINI",
+          "t_minus_t0_s": -23.6
+        }
+      ]
+    },
+    "B-MAJORITY": {
+      "mode": "B",
+      "combination": "MAJORITY",
+      "uses_ewma": false,
+      "uses_floor": true,
+      "basis": "Mode B tidak memakai α/β/u.",
+      "dev_results": [
+        {
+          "session": "20261116_193158_003208",
+          "trigger_s": 653.94,
+          "category": "DINI",
+          "t_minus_t0_s": -105.0
+        },
+        {
+          "session": "20261116_203018_895149",
+          "trigger_s": 533.42,
+          "category": "DINI",
+          "t_minus_t0_s": -20.1
+        },
+        {
+          "session": "20261116_211914_807600",
+          "trigger_s": 355.6,
+          "category": "DINI",
+          "t_minus_t0_s": -23.6
+        }
+      ]
+    },
+    "C-OR": {
+      "mode": "C",
+      "combination": "OR",
+      "alpha": 0.125,
+      "beta": 0.25,
+      "u": 4.0,
+      "uses_ewma": true,
+      "uses_floor": true,
+      "basis": "Tidak ada set OFAT yang lolos 0 FP + 0 miss; memakai referensi proposal.",
+      "dev_results": [
+        {
+          "session": "20261116_193158_003208",
+          "trigger_s": 68.79,
+          "category": "FP_NORMAL",
+          "t_minus_t0_s": -690.1
+        },
+        {
+          "session": "20261116_203018_895149",
+          "trigger_s": 206.42,
+          "category": "FP_NORMAL",
+          "t_minus_t0_s": -347.1
+        },
+        {
+          "session": "20261116_211914_807600",
+          "trigger_s": 115.6,
+          "category": "FP_NORMAL",
+          "t_minus_t0_s": -263.6
+        }
+      ]
+    },
+    "C-AND": {
+      "mode": "C",
+      "combination": "AND",
+      "alpha": 0.125,
+      "beta": 0.1,
+      "u": 4.0,
+      "uses_ewma": true,
+      "uses_floor": true,
+      "basis": "Satu-satunya Mode C yang lolos 0 FP + 0 miss; hasil identik α 0,05; dipilih β 0,10 agar α tetap referensi.",
+      "dev_results": [
+        {
+          "session": "20261116_193158_003208",
+          "trigger_s": 721.99,
+          "category": "DINI",
+          "t_minus_t0_s": -36.9
+        },
+        {
+          "session": "20261116_203018_895149",
+          "trigger_s": 652.32,
+          "category": "TARGET",
+          "t_minus_t0_s": 98.8
+        },
+        {
+          "session": "20261116_211914_807600",
+          "trigger_s": 355.6,
+          "category": "DINI",
+          "t_minus_t0_s": -23.6
+        }
+      ]
+    },
+    "C-MAJORITY": {
+      "mode": "C",
+      "combination": "MAJORITY",
+      "alpha": 0.125,
+      "beta": 0.25,
+      "u": 4.0,
+      "uses_ewma": true,
+      "uses_floor": true,
+      "basis": "Tidak ada set OFAT yang lolos 0 FP + 0 miss; memakai referensi proposal.",
+      "dev_results": [
+        {
+          "session": "20261116_193158_003208",
+          "trigger_s": 69.82,
+          "category": "FP_NORMAL",
+          "t_minus_t0_s": -689.1
+        },
+        {
+          "session": "20261116_203018_895149",
+          "trigger_s": 301.31,
+          "category": "DINI",
+          "t_minus_t0_s": -252.2
+        },
+        {
+          "session": "20261116_211914_807600",
+          "trigger_s": 203.6,
+          "category": "DINI",
+          "t_minus_t0_s": -175.6
+        }
+      ]
+    }
+  },
+  "validation": {
+    "sessions": "2 run 17 Nov 2026, config sik433-v2, pemasangan sama",
+    "must_not_change_after_viewing": true,
+    "procedure": "Replay offline dengan parameter ini; t0 dengan aturan T0-ANN-001; tidak ada tuning ulang.",
+    "commands": [
+      "field_test.py replay <ID> --outdir <out_ref> --modes A B C --combinations OR AND MAJORITY --alpha 0.125 --beta 0.25 --u 4 --floors field_test/hard_floor_operasional_v2.json --baseline-seconds <warmup>",
+      "field_test.py replay <ID> --outdir <out_cand> --modes C --combinations AND --alpha 0.125 --beta 0.10 --u 4 --floors field_test/hard_floor_operasional_v2.json --baseline-seconds <warmup>"
+    ]
+  },
+  "limitations": [
+    "OFAT tidak menguji interaksi; bukan optimum global.",
+    "Dipilih dan dinilai pada 3 run yang sama (optimistis).",
+    "C-AND β 0,10 identik dengan B-AND pada data pengembangan; kontribusi EWMA belum terlihat.",
+    "Evaluasi offline; belum ada aktivasi LoRa."
+  ]
+}

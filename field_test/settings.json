@@ -1,0 +1,22 @@
+{
+  "port": "/dev/serial0",
+  "baud": 57600,
+  "outdir": "data",
+  "config_id": "sik433-v2",
+  "run": 1,
+  "site": "Lapangan Pakisaji",
+  "operator": "Hansel",
+  "weather": "",
+  "equipment_notes": "HM-TRP SiK 1.9 kedua radio; TX power 20 dBm; air speed 64; ECC on; mavlink framing on; NetID 25; 414000-433100 kHz 10 kanal; sadap Pi pada TX radio UAV -> TELEM1 Cube Orange",
+  "local_side": "uav",
+  "note": "",
+  "source": "51:68",
+  "radio_type": "RADIO_STATUS",
+  "duration": null,
+  "status_interval": 1.0,
+  "stale_seconds": 3.0,
+  "heartbeat_source": "255:190",
+  "heartbeat_timeout": 5.0,
+  "heartbeat_duplicate_window": 0.25,
+  "companion_model": "Raspberry Pi 4B"
+}

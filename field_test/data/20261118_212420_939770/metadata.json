@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "recording_version": 2,
+  "session": "20261118_212420_939770",
+  "started_at": "2026-11-18T21:24:20.940114+07:00",
+  "start_epoch": 1795011860.9402046,
+  "start_monotonic": 516.444421905,
+  "boot_id": "e26ac019-1406-48ad-bf9a-93de2fea0098",
+  "day": "2026-11-18",
+  "run": 1,
+  "config_id": "sik433-v2",
+  "site": "Lapangan Pakisaji",
+  "operator": "Hansel",
+  "weather": "",
+  "equipment_notes": "HM-TRP SiK 1.9 kedua radio; TX power 20 dBm; air speed 64; ECC on; mavlink framing on; NetID 25; 414000-433100 kHz 10 kanal; sadap Pi pada TX radio UAV -> TELEM1 Cube Orange",
+  "hardware": {
+    "flight_controller": "Pixhawk Cube Orange",
+    "radio": "SiK 433 MHz",
+    "companion": "Raspberry Pi 4B",
+    "fallback": "Dragino LoRa Shield (tidak diaktifkan oleh recorder)"
+  },
+  "port": "/dev/serial0",
+  "baud": 57600,
+  "radio_type": "RADIO_STATUS",
+  "units": {
+    "rssi": "raw",
+    "remrssi": "raw",
+    "snr_local": "raw_difference",
+    "snr_remote": "raw_difference",
+    "snr_est_db_divisor": 1.9
+  },
+  "local_side": "uav",
+  "note": "",
+  "heartbeat_monitor": {
+    "source": [
+      255,
+      190
+    ],
+    "type": 6,
+    "autopilot": 8,
+    "timeout_s": 5.0,
+    "duplicate_window_s": 0.25,
+    "role": "acuan GCS menuju sisi sniff; bukan pemicu switching",
+    "path_verification": "arah/jalur RF dicatat operator pada equipment_notes atau mark"
+  },
+  "validity": "255 = invalid/unknown; raw tetap disimpan, SNR turunan kosong, tidak dipakai fitting",
+  "timing": "elapsed_s memakai monotonic pada pemrosesan serial, bukan waktu internal radio"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "SYNTHETIC_EXAMPLE_ONLY_NOT_FIELD_HARD_FLOOR",
+  "config_id": "SYNTHETIC_ONLY",
+  "units": {
+    "rssi": "raw",
+    "remrssi": "raw",
+    "snr_local": "raw_difference",
+    "snr_remote": "raw_difference"
+  },
+  "floors": {
+    "rssi": 40.0,
+    "remrssi": 40.0,
+    "snr_local": 10.0,
+    "snr_remote": 10.0
+  }
+}

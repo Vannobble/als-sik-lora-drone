@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "operational_locked_not_independently_validated",
+  "version": "HF-OPS-002",
+  "locked_on": "2026-11-16",
+  "config_id": "sik433-v2",
+  "units": {
+    "rssi": "raw",
+    "remrssi": "raw",
+    "snr_local": "raw_difference",
+    "snr_remote": "raw_difference"
+  },
+  "floors": {
+    "rssi": 77.8,
+    "remrssi": 73.4,
+    "snr_local": 19.8,
+    "snr_remote": 30.0
+  },
+  "decision_rule": "BAD jika x <= floor; kombinasi OR/AND/MAJORITY tetap mengikuti konfigurasi eksperimen.",
+  "method": {
+    "estimator": "pooled percentile with linear interpolation",
+    "percentile": 95,
+    "window_s": 10,
+    "anchor": "heartbeat GCS terakhir sebelum episode LOST PERTAMA pada tiap sesi (berubah dari HF-OPS-001 yang memakai episode terpanjang)",
+    "anchor_reason": "LOST pertama adalah kejadian yang harus diantisipasi ALS (latch); episode sesudahnya berada dalam flapping dan memuat REMRSSI 0.",
+    "selected_sessions": 3,
+    "selected_samples": 25,
+    "rounding": "Nilai nominal floor dikunci satu desimal; sampel/state evaluator tidak dibulatkan.",
+    "interpretation": "Proxy retrospektif prakehilangan heartbeat, bukan zona praputus RF terkonfirmasi."
+  },
+  "training_sessions": [
+    "20261116_193158_003208",
+    "20261116_203018_895149",
+    "20261116_211914_807600"
+  ],
+  "per_session_p95": {
+    "20261116_193158_003208": {"n": 8, "rssi": 80.6, "remrssi": 74.0, "snr_local": 21.95, "snr_remote": 20.0},
+    "20261116_203018_895149": {"n": 7, "rssi": 76.0, "remrssi": 62.0, "snr_local": 16.7, "snr_remote": 26.0},
+    "20261116_211914_807600": {"n": 10, "rssi": 77.0, "remrssi": 65.0, "snr_local": 19.0, "snr_remote": 31.65}
+  },
+  "validation": {
+    "independent_completed": false,
+    "physical_rf_boundary_confirmed": false,
+    "pre_first_lost_samples": 1793,
+    "pre_first_lost_note": "Sampel sebelum (heartbeat terakhir LOST pertama - 10 s), semua jarak; bukan baseline normal tervalidasi.",
+    "pre_first_lost_OR": 488,
+    "pre_first_lost_AND": 44,
+    "pre_first_lost_MAJORITY": 101,
+    "overlap_is_not_hardware_false_positive_rate": true
+  },
+  "user_decision": "Pengguna memilih varian LOST pertama (16 Nov 2026); 2 run evaluasi hari berbeda tidak dipakai fitting/tuning.",
+  "limitations": [
+    "Sampel jendela kecil (7-10 per run, total 25).",
+    "LOST pertama run 2 dan 3 hanya gap heartbeat 7-8 s; bisa fading sesaat, bukan batas jangkauan.",
+    "Heartbeat berhenti bukan bukti tunggal putus RF; link asimetris masih mungkin.",
+    "Jendela 10 s adalah asumsi analisis; tidak diklaim optimal atau 95% akurat."
+  ],
+  "report_directory": "field_test/results/hf_v2_eksploratif_3run_v1"
+}

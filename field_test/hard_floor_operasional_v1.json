@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "operational_locked_not_independently_validated",
+  "version": "HF-OPS-001",
+  "locked_on": "2026-11-12",
+  "config_id": "sik433-v1",
+  "units": {
+    "rssi": "raw",
+    "remrssi": "raw",
+    "snr_local": "raw_difference",
+    "snr_remote": "raw_difference"
+  },
+  "floors": {
+    "rssi": 118.7,
+    "remrssi": 157.9,
+    "snr_local": 52.9,
+    "snr_remote": 125.7
+  },
+  "decision_rule": "BAD jika x <= floor; kombinasi OR/AND/MAJORITY tetap mengikuti konfigurasi eksperimen.",
+  "method": {
+    "estimator": "pooled percentile with linear interpolation",
+    "percentile": 95,
+    "window_s": 10,
+    "anchor": "heartbeat GCS terakhir sebelum episode LOST terpanjang pada tiap sesi",
+    "selected_sessions": 7,
+    "selected_samples": 63,
+    "rounding": "Nilai nominal floor dikunci satu desimal; sampel/state evaluator tidak dibulatkan.",
+    "interpretation": "Proxy retrospektif prakehilangan heartbeat, bukan zona praputus RF terkonfirmasi."
+  },
+  "training_sessions": [
+    "20261027_205447_320412",
+    "20261104_190108_348083",
+    "20261104_192922_501771",
+    "20261104_194412_491812",
+    "20261104_201715_581493",
+    "20261111_233755_294504",
+    "20261112_001430_075596"
+  ],
+  "validation": {
+    "independent_completed": false,
+    "physical_rf_boundary_confirmed": false,
+    "baseline_proxy_samples": 353,
+    "baseline_overlap_OR": 0.23512747875354106,
+    "baseline_overlap_AND": 0.08498583569405099,
+    "baseline_overlap_MAJORITY": 0.10198300283286119,
+    "overlap_is_not_hardware_false_positive_rate": true
+  },
+  "user_decision": "Gunakan data yang sudah ada; tidak ada pengambilan lapangan tambahan khusus untuk mendapatkan Hard Floor.",
+  "limitations": [
+    "Sumber dan satuan metadata seragam, tetapi catatan setelan fisik radio belum lengkap.",
+    "Heartbeat berhenti bukan bukti tunggal putus RF; routing/aplikasi/asimetri masih mungkin.",
+    "Ada overlap baseline dan sensitivitas terhadap jendela; tidak diklaim optimal atau 95% akurat.",
+    "Semua sesi terpilih adalah data pengembangan untuk penetapan ini; bukan evaluasi independen."
+  ],
+  "report_directory": "field_test/results/hard_floor_operasional_v1"
+}

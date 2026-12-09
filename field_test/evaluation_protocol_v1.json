@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "version": "EVAL-PROT-001",
+  "status": "agreed_conceptual_scope_waiting_validation_inputs_and_implementation",
+  "agreed_on": "2026-11-12",
+  "progress_reference": "PROGRES_SKRIPSI.md PG-018; warm-up agreed at PG-015",
+  "approved_rules": {
+    "heartbeat_is_communication_reference": true,
+    "mission_planner_percentage_is_not_reference": true,
+    "near_start_main_far_start_supplementary": true,
+    "initial_near_block_has_warmup_and_normal_evaluation": true,
+    "warmup_fraction": 0.5,
+    "normal_evaluation_fraction": 0.5
+  },
+  "warmup_definition": {
+    "basis": "number_of_valid_RF_samples_in_identified_initial_near_hold_block",
+    "initial_block_context": "operator near/hold at 0 m before movement, with heartbeat confirmed; not all CONNECTED periods are normal",
+    "not_half_of_entire_recording": true,
+    "sample_order": "original_time_order",
+    "warmup_samples": "floor(N/2)",
+    "normal_evaluation_samples": "N-floor(N/2)",
+    "trigger_during_warmup": false,
+    "update_estimator_during_warmup": true,
+    "trigger_allowed_in_normal_evaluation": true,
+    "same_partition_for_all_configurations_of_a_session": true,
+    "optimality_proven": false,
+    "convergence_guaranteed_by_fraction": false,
+    "new_minimum_sample_criterion_adopted": false,
+    "report_actual_counts_and_initialization_sensitivity": true,
+    "future_long_recording_is_plan_not_completed_validation": true
+  },
+  "application_scope": {
+    "partition_is_defined_offline_from_recorded_initial_block": true,
+    "live_application_requires_baseline_length_defined_in_advance": true,
+    "replay_code_support_implemented": false,
+    "conceptual_scope_sufficient_for_documentation_and_preparation": true,
+    "full_evaluation_protocol_finalized": false,
+    "raw_labels_changed": false
+  },
+  "confirmed_far_start_sessions": [
+    "20261111_235332_589264",
+    "20261112_000706_827908",
+    "20261112_001430_075596"
+  ],
+  "audited_primary_candidates": [
+    {
+      "session": "20261104_190108_348083",
+      "valid_connected_initial_samples": 260,
+      "warmup_samples": 130,
+      "normal_evaluation_samples": 130
+    },
+    {
+      "session": "20261104_192922_501771",
+      "valid_connected_initial_samples": 49,
+      "warmup_samples": 24,
+      "normal_evaluation_samples": 25
+    },
+    {
+      "session": "20261104_194412_491812",
+      "valid_connected_initial_samples": 26,
+      "warmup_samples": 13,
+      "normal_evaluation_samples": 13
+    },
+    {
+      "session": "20261104_201715_581493",
+      "valid_connected_initial_samples": 14,
+      "warmup_samples": 7,
+      "normal_evaluation_samples": 7
+    },
+    {
+      "session": "20261111_233755_294504",
+      "valid_connected_initial_samples": 33,
+      "warmup_samples": 16,
+      "normal_evaluation_samples": 17
+    }
+  ],
+  "hard_floor_config": "hard_floor_operasional_v1.json",
+  "hard_floor_values_changed": false,
+  "pending_clarifications": [],
+  "validation_data_plan": {
+    "source": "new_long_recordings_to_be_recorded_and_supplied_by_user_later",
+    "confirmed_on": "2026-11-12",
+    "recordings_received": false,
+    "initial_near_stage_requirement": "document duration and valid RF count; long total duration alone is not sufficient",
+    "new_data_is_not_for_recalibrating_locked_hard_floor": true,
+    "independence_condition": "settings must be frozen before evaluating data not used to select them",
+    "independent_validation_completed": false
+  },
+  "pending_validation_inputs": [
+    "Actual new recordings and trial/configuration identities",
+    "Independent target-segment annotation allowing t0 mapping according to proposal section 3.7.1",
+    "Per-record initial-near block and warmup/normal window boundaries"
+  ],
+  "retained_original_design": {
+    "replay_same_input_and_initial_state_across_methods": true,
+    "modes": ["A", "B", "C"],
+    "combination_rules": ["OR", "AND", "MAJORITY"],
+    "parameter_variation": "OFAT alpha/beta/u as specified in the proposal",
+    "one_latched_activation_per_trial": true,
+    "detection_latency": "t_decision - independently defined t0",
+    "switching_latency": "t_rx - t_decision",
+    "total_latency": "t_rx - t0",
+    "false_positive": "first activation in the defined normal evaluation interval after preparation",
+    "missed_detection_and_reception_failure_reported_separately": true,
+    "lead_time_to_timeout_is_optional_auxiliary_not_replacement_metric": true,
+    "exclusive_first_LOST_scoring_restriction_adopted": false,
+    "new_PG016_category_scheme_replaces_original_metrics": false
+  },
+  "later_hardware_requirements": [
+    "Match first valid LoRa reception t_rx to the trial identity",
+    "Use a common clock or measured offset and uncertainty for physical latency"
+  ],
+  "implementation_work_remaining": [
+    "Apply agreed initial-block half partition and session roles in replay",
+    "Retain original missing-data and RF validity behavior with diagnostic context",
+    "Do not introduce an unapproved heartbeat trigger or remote-zero gate"
+  ],
+  "limitations": [
+    "Long total duration does not guarantee a long initial near baseline.",
+    "Short recordings retain the initialization-sensitivity limitations measured at PG-014.",
+    "The half split is an operational choice, not proof of steady state or independent validation.",
+    "Heartbeat remains context/reference, not an additional trigger or gate on RF decisions.",
+    "This file records agreed rules; current replay CLI does not yet load or apply it."
+  ]
+}

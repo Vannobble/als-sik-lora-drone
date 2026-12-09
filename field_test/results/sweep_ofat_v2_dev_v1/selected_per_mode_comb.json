@@ -1,0 +1,155 @@
+{
+ "C-AND": {
+  "mode": "C",
+  "comb": "AND",
+  "alpha": 0.05,
+  "beta": 0.25,
+  "u": 4.0,
+  "target": 1,
+  "dini": 2,
+  "fp": 0,
+  "miss": 0,
+  "telat": 0,
+  "det_lat": [
+   -36.9,
+   98.8,
+   -23.6
+  ]
+ },
+ "B-AND": {
+  "mode": "B",
+  "comb": "AND",
+  "alpha": 0.125,
+  "beta": 0.25,
+  "u": 4.0,
+  "target": 1,
+  "dini": 2,
+  "fp": 0,
+  "miss": 0,
+  "telat": 0,
+  "det_lat": [
+   -36.9,
+   98.8,
+   -23.6
+  ]
+ },
+ "A-AND": {
+  "mode": "A",
+  "comb": "AND",
+  "alpha": 0.05,
+  "beta": 0.25,
+  "u": 4.0,
+  "target": 0,
+  "dini": 0,
+  "fp": 0,
+  "miss": 3,
+  "telat": 0,
+  "det_lat": [
+   null,
+   null,
+   null
+  ]
+ },
+ "B-OR": {
+  "mode": "B",
+  "comb": "OR",
+  "alpha": 0.125,
+  "beta": 0.25,
+  "u": 4.0,
+  "target": 0,
+  "dini": 3,
+  "fp": 0,
+  "miss": 0,
+  "telat": 0,
+  "det_lat": [
+   -429.1,
+   -114.2,
+   -54.6
+  ]
+ },
+ "B-MAJORITY": {
+  "mode": "B",
+  "comb": "MAJORITY",
+  "alpha": 0.125,
+  "beta": 0.25,
+  "u": 4.0,
+  "target": 0,
+  "dini": 3,
+  "fp": 0,
+  "miss": 0,
+  "telat": 0,
+  "det_lat": [
+   -105.0,
+   -20.1,
+   -23.6
+  ]
+ },
+ "A-MAJORITY": {
+  "mode": "A",
+  "comb": "MAJORITY",
+  "alpha": 0.125,
+  "beta": 0.1,
+  "u": 4.0,
+  "target": 0,
+  "dini": 1,
+  "fp": 1,
+  "miss": 0,
+  "telat": 1,
+  "det_lat": [
+   -689.1,
+   -252.2,
+   2144.4
+  ]
+ },
+ "C-MAJORITY": {
+  "mode": "C",
+  "comb": "MAJORITY",
+  "alpha": 0.05,
+  "beta": 0.25,
+  "u": 4.0,
+  "target": 0,
+  "dini": 2,
+  "fp": 1,
+  "miss": 0,
+  "telat": 0,
+  "det_lat": [
+   -689.1,
+   -20.1,
+   -23.6
+  ]
+ },
+ "A-OR": {
+  "mode": "A",
+  "comb": "OR",
+  "alpha": 0.05,
+  "beta": 0.25,
+  "u": 4.0,
+  "target": 0,
+  "dini": 0,
+  "fp": 3,
+  "miss": 0,
+  "telat": 0,
+  "det_lat": [
+   -690.1,
+   -327.1,
+   -263.6
+  ]
+ },
+ "C-OR": {
+  "mode": "C",
+  "comb": "OR",
+  "alpha": 0.05,
+  "beta": 0.25,
+  "u": 4.0,
+  "target": 0,
+  "dini": 0,
+  "fp": 3,
+  "miss": 0,
+  "telat": 0,
+  "det_lat": [
+   -690.1,
+   -327.1,
+   -263.6
+  ]
+ }
+}

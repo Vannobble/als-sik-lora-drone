@@ -1,0 +1,494 @@
+{
+  "242": {
+    "sesi": "20261129_214413_474622",
+    "penyebab": "EWMA",
+    "t_move": 54.083586992999926,
+    "t_mark": 60.790158034000115,
+    "t_potong": 91.19269747099997,
+    "skenario": "Turun lift lantai 9 → 1",
+    "t_trigger": 69.28842728500013,
+    "hb_terakhir_dan_lost": [
+      86.10791040699996,
+      91.19269747099997
+    ],
+    "pdr_trigger": [
+      22,
+      22
+    ],
+    "rm1": {
+      "durasi_mark_ke_hb_terakhir_s": 25.31775237299985,
+      "durasi_mark_ke_lost_s": 30.40253943699986,
+      "trigger_ke_lost_s": 21.90427018599985,
+      "indikator": {
+        "rssi": {
+          "median_dasar": 201.0,
+          "saat_trigger": 139.0,
+          "saat_hb_terakhir": 83.0,
+          "turun_total": 118.0,
+          "laju_per_s": 4.660761281710033
+        },
+        "remrssi": {
+          "median_dasar": 182.0,
+          "saat_trigger": 116.0,
+          "saat_hb_terakhir": 71.0,
+          "turun_total": 111.0,
+          "laju_per_s": 4.3842754429645225
+        },
+        "snr_local": {
+          "median_dasar": 140.0,
+          "saat_trigger": 80.0,
+          "saat_hb_terakhir": 56.0,
+          "turun_total": 84.0,
+          "laju_per_s": 3.317830064946125
+        },
+        "snr_remote": {
+          "median_dasar": 131.0,
+          "saat_trigger": 67.0,
+          "saat_hb_terakhir": 23.0,
+          "turun_total": 108.0,
+          "laju_per_s": 4.265781512073589
+        }
+      }
+    },
+    "sembilan_konfigurasi": {
+      "A-OR": {
+        "trigger_s": 30.311739736999925,
+        "kategori": "FP_NORMAL (0 m)",
+        "lead_ke_lost_s": 60.88095773400005
+      },
+      "A-AND": {
+        "trigger_s": null,
+        "kategori": "MISS",
+        "lead_ke_lost_s": null
+      },
+      "A-MAJORITY": {
+        "trigger_s": 58.440940040999976,
+        "kategori": "sebelum mark",
+        "lead_ke_lost_s": 32.75175743
+      },
+      "B-OR": {
+        "trigger_s": 74.28969147199996,
+        "kategori": "sesudah mark, 11,8 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 16.903005999000015
+      },
+      "B-AND": {
+        "trigger_s": 86.20972841399998,
+        "kategori": "0,1 s sesudah heartbeat terakhir",
+        "lead_ke_lost_s": 4.982969056999991
+      },
+      "B-MAJORITY": {
+        "trigger_s": 79.28309519699997,
+        "kategori": "sesudah mark, 6,8 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 11.909602274000008
+      },
+      "C-OR": {
+        "trigger_s": 30.311739736999925,
+        "kategori": "FP_NORMAL (0 m)",
+        "lead_ke_lost_s": 60.88095773400005
+      },
+      "C-AND": {
+        "trigger_s": 69.28842728500013,
+        "kategori": "sesudah mark, 16,8 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 21.90427018599985
+      },
+      "C-MAJORITY": {
+        "trigger_s": 58.440940040999976,
+        "kategori": "sebelum mark",
+        "lead_ke_lost_s": 32.75175743
+      }
+    }
+  },
+  "236": {
+    "sesi": "20261129_212616_583749",
+    "penyebab": "EWMA",
+    "t_move": 83.54137689100003,
+    "t_mark": 100.66405990700002,
+    "t_potong": 114.97619466100002,
+    "skenario": "Turun lift lantai 9 → 1",
+    "t_trigger": 103.56309735299999,
+    "hb_terakhir_dan_lost": [
+      109.88276279299998,
+      114.97619466100002
+    ],
+    "pdr_trigger": [
+      12,
+      12
+    ],
+    "rm1": {
+      "durasi_mark_ke_hb_terakhir_s": 9.21870288599996,
+      "durasi_mark_ke_lost_s": 14.312134753999999,
+      "trigger_ke_lost_s": 11.413097308000033,
+      "indikator": {
+        "rssi": {
+          "median_dasar": 201.0,
+          "saat_trigger": 122.0,
+          "saat_hb_terakhir": 79.0,
+          "turun_total": 122.0,
+          "laju_per_s": 13.233965939533213
+        },
+        "remrssi": {
+          "median_dasar": 184.0,
+          "saat_trigger": 99.0,
+          "saat_hb_terakhir": 85.0,
+          "turun_total": 99.0,
+          "laju_per_s": 10.739037934539246
+        },
+        "snr_local": {
+          "median_dasar": 140.0,
+          "saat_trigger": 54.0,
+          "saat_hb_terakhir": 21.0,
+          "turun_total": 119.0,
+          "laju_per_s": 12.908540547577479
+        },
+        "snr_remote": {
+          "median_dasar": 134.0,
+          "saat_trigger": 51.0,
+          "saat_hb_terakhir": 25.0,
+          "turun_total": 109.0,
+          "laju_per_s": 11.823789241058362
+        }
+      }
+    },
+    "sembilan_konfigurasi": {
+      "A-OR": {
+        "trigger_s": 61.492291964999936,
+        "kategori": "FP_NORMAL (0 m)",
+        "lead_ke_lost_s": 53.48390269600009
+      },
+      "A-AND": {
+        "trigger_s": null,
+        "kategori": "MISS",
+        "lead_ke_lost_s": null
+      },
+      "A-MAJORITY": {
+        "trigger_s": null,
+        "kategori": "MISS",
+        "lead_ke_lost_s": null
+      },
+      "B-OR": {
+        "trigger_s": 106.52107816599994,
+        "kategori": "sesudah mark, 3,4 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 8.455116495000084
+      },
+      "B-AND": {
+        "trigger_s": 118.54408398199996,
+        "kategori": "sesudah LOST",
+        "lead_ke_lost_s": -3.5678893209999387
+      },
+      "B-MAJORITY": {
+        "trigger_s": 115.393951862,
+        "kategori": "sesudah LOST",
+        "lead_ke_lost_s": -0.41775720099997216
+      },
+      "C-OR": {
+        "trigger_s": 61.492291964999936,
+        "kategori": "FP_NORMAL (0 m)",
+        "lead_ke_lost_s": 53.48390269600009
+      },
+      "C-AND": {
+        "trigger_s": 103.56309735299999,
+        "kategori": "sesudah mark, 6,3 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 11.413097308000033
+      },
+      "C-MAJORITY": {
+        "trigger_s": 115.393951862,
+        "kategori": "sesudah LOST",
+        "lead_ke_lost_s": -0.41775720099997216
+      }
+    }
+  },
+  "231": {
+    "sesi": "20261128_213513_034404",
+    "penyebab": "HARD_FLOOR",
+    "t_move": 175.48170120999998,
+    "t_mark": 250.25051933700001,
+    "t_potong": 276.37958232100004,
+    "skenario": "Jalan kaki, sinyal terhalang gedung",
+    "t_trigger": 271.187552373,
+    "hb_terakhir_dan_lost": [
+      271.29054635600005,
+      276.37958232100004
+    ],
+    "pdr_trigger": null,
+    "rm1": {
+      "durasi_mark_ke_hb_terakhir_s": 21.040027019000036,
+      "durasi_mark_ke_lost_s": 26.12906298400003,
+      "trigger_ke_lost_s": 5.192029948000027,
+      "indikator": {
+        "rssi": {
+          "median_dasar": 177.0,
+          "saat_trigger": 76.0,
+          "saat_hb_terakhir": 76.0,
+          "turun_total": 101.0,
+          "laju_per_s": 4.800374063626093
+        },
+        "remrssi": {
+          "median_dasar": 165.0,
+          "saat_trigger": 59.0,
+          "saat_hb_terakhir": 59.0,
+          "turun_total": 106.0,
+          "laju_per_s": 5.038016344003623
+        },
+        "snr_local": {
+          "median_dasar": 113.0,
+          "saat_trigger": 15.0,
+          "saat_hb_terakhir": 15.0,
+          "turun_total": 98.0,
+          "laju_per_s": 4.657788695399575
+        },
+        "snr_remote": {
+          "median_dasar": 132.0,
+          "saat_trigger": 22.0,
+          "saat_hb_terakhir": 22.0,
+          "turun_total": 110.0,
+          "laju_per_s": 5.228130168305646
+        }
+      }
+    },
+    "sembilan_konfigurasi": {
+      "A-OR": {
+        "trigger_s": 110.44401227200001,
+        "kategori": "FP_NORMAL (0 m)",
+        "lead_ke_lost_s": 165.93557004900003
+      },
+      "A-AND": {
+        "trigger_s": 178.52472774900002,
+        "kategori": "sebelum mark",
+        "lead_ke_lost_s": 97.85485457200002
+      },
+      "A-MAJORITY": {
+        "trigger_s": 178.52472774900002,
+        "kategori": "sebelum mark",
+        "lead_ke_lost_s": 97.85485457200002
+      },
+      "B-OR": {
+        "trigger_s": 262.52963434000003,
+        "kategori": "sesudah mark, 8,8 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 13.849947981000014
+      },
+      "B-AND": {
+        "trigger_s": 271.187552373,
+        "kategori": "sesudah mark, 0,1 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 5.192029948000027
+      },
+      "B-MAJORITY": {
+        "trigger_s": 271.187552373,
+        "kategori": "sesudah mark, 0,1 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 5.192029948000027
+      },
+      "C-OR": {
+        "trigger_s": 110.44401227200001,
+        "kategori": "FP_NORMAL (0 m)",
+        "lead_ke_lost_s": 165.93557004900003
+      },
+      "C-AND": {
+        "trigger_s": 271.187552373,
+        "kategori": "sesudah mark, 0,1 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 5.192029948000027
+      },
+      "C-MAJORITY": {
+        "trigger_s": 178.52472774900002,
+        "kategori": "sebelum mark",
+        "lead_ke_lost_s": 97.85485457200002
+      }
+    }
+  },
+  "227": {
+    "sesi": "20261128_211639_851025",
+    "penyebab": "HARD_FLOOR",
+    "t_move": 39.51668152600001,
+    "t_mark": 114.628023025,
+    "t_potong": 171.58285856199996,
+    "skenario": "Jalan kaki, sinyal terhalang gedung",
+    "t_trigger": 168.73367066100002,
+    "hb_terakhir_dan_lost": [
+      166.498467807,
+      171.58285856199996
+    ],
+    "pdr_trigger": [
+      3,
+      3
+    ],
+    "rm1": {
+      "durasi_mark_ke_hb_terakhir_s": 51.87044478199999,
+      "durasi_mark_ke_lost_s": 56.95483553699995,
+      "trigger_ke_lost_s": 2.8491879009999366,
+      "indikator": {
+        "rssi": {
+          "median_dasar": 162.0,
+          "saat_trigger": 32.0,
+          "saat_hb_terakhir": 45.0,
+          "turun_total": 117.0,
+          "laju_per_s": 2.2556197559462836
+        },
+        "remrssi": {
+          "median_dasar": 149.0,
+          "saat_trigger": 48.0,
+          "saat_hb_terakhir": 48.0,
+          "turun_total": 101.0,
+          "laju_per_s": 1.947158934620296
+        },
+        "snr_local": {
+          "median_dasar": 96.0,
+          "saat_trigger": 10.0,
+          "saat_hb_terakhir": 24.0,
+          "turun_total": 72.0,
+          "laju_per_s": 1.3880736959669437
+        },
+        "snr_remote": {
+          "median_dasar": 115.0,
+          "saat_trigger": 16.0,
+          "saat_hb_terakhir": 16.0,
+          "turun_total": 99.0,
+          "laju_per_s": 1.9086013319545476
+        }
+      }
+    },
+    "sembilan_konfigurasi": {
+      "A-OR": {
+        "trigger_s": 29.791591799999992,
+        "kategori": "FP_NORMAL (0 m)",
+        "lead_ke_lost_s": 141.79126676199996
+      },
+      "A-AND": {
+        "trigger_s": null,
+        "kategori": "MISS",
+        "lead_ke_lost_s": null
+      },
+      "A-MAJORITY": {
+        "trigger_s": null,
+        "kategori": "MISS",
+        "lead_ke_lost_s": null
+      },
+      "B-OR": {
+        "trigger_s": 160.802476389,
+        "kategori": "sesudah mark, 5,7 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 10.780382172999964
+      },
+      "B-AND": {
+        "trigger_s": 168.73367066100002,
+        "kategori": "2,2 s sesudah heartbeat terakhir",
+        "lead_ke_lost_s": 2.8491879009999366
+      },
+      "B-MAJORITY": {
+        "trigger_s": 164.26124186599998,
+        "kategori": "sesudah mark, 2,2 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 7.321616695999978
+      },
+      "C-OR": {
+        "trigger_s": 29.791591799999992,
+        "kategori": "FP_NORMAL (0 m)",
+        "lead_ke_lost_s": 141.79126676199996
+      },
+      "C-AND": {
+        "trigger_s": 168.73367066100002,
+        "kategori": "2,2 s sesudah heartbeat terakhir",
+        "lead_ke_lost_s": 2.8491879009999366
+      },
+      "C-MAJORITY": {
+        "trigger_s": 164.26124186599998,
+        "kategori": "sesudah mark, 2,2 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 7.321616695999978
+      }
+    }
+  },
+  "209": {
+    "sesi": "20261125_213638_158716",
+    "penyebab": "HARD_FLOOR",
+    "t_move": 149.70648047000032,
+    "t_mark": 149.70648047000032,
+    "t_potong": 439.5484378410001,
+    "skenario": "Jalan kaki menjauh tanpa halangan gedung (UJT-001)",
+    "t_trigger": 357.5046522250004,
+    "hb_terakhir_dan_lost": [
+      434.46188484400045,
+      439.5484378410001
+    ],
+    "pdr_trigger": [
+      82,
+      83
+    ],
+    "rm1": {
+      "durasi_mark_ke_hb_terakhir_s": 284.75540437400014,
+      "durasi_mark_ke_lost_s": 289.8419573709998,
+      "trigger_ke_lost_s": 82.0437856159997,
+      "indikator": {
+        "rssi": {
+          "median_dasar": 185.0,
+          "saat_trigger": 74.0,
+          "saat_hb_terakhir": 63.0,
+          "turun_total": 122.0,
+          "laju_per_s": 0.42843787378926856
+        },
+        "remrssi": {
+          "median_dasar": 172.5,
+          "saat_trigger": 65.0,
+          "saat_hb_terakhir": 61.0,
+          "turun_total": 111.5,
+          "laju_per_s": 0.3915641223565856
+        },
+        "snr_local": {
+          "median_dasar": 129.0,
+          "saat_trigger": 17.0,
+          "saat_hb_terakhir": 33.0,
+          "turun_total": 96.0,
+          "laju_per_s": 0.3371314416702441
+        },
+        "snr_remote": {
+          "median_dasar": 129.5,
+          "saat_trigger": 23.0,
+          "saat_hb_terakhir": 16.0,
+          "turun_total": 113.5,
+          "laju_per_s": 0.398587694058049
+        }
+      }
+    },
+    "sembilan_konfigurasi": {
+      "A-OR": {
+        "trigger_s": 78.42564792300072,
+        "kategori": "FP_NORMAL (0 m)",
+        "lead_ke_lost_s": 361.1227899179994
+      },
+      "A-AND": {
+        "trigger_s": null,
+        "kategori": "MISS",
+        "lead_ke_lost_s": null
+      },
+      "A-MAJORITY": {
+        "trigger_s": 328.5532064730005,
+        "kategori": "sesudah mark, 105,9 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 110.99523136799962
+      },
+      "B-OR": {
+        "trigger_s": 265.3704730690006,
+        "kategori": "sesudah mark, 169,1 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 174.17796477199954
+      },
+      "B-AND": {
+        "trigger_s": 357.5046522250004,
+        "kategori": "sesudah mark, 77,0 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 82.0437856159997
+      },
+      "B-MAJORITY": {
+        "trigger_s": 355.4642731650001,
+        "kategori": "sesudah mark, 79,0 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 84.084164676
+      },
+      "C-OR": {
+        "trigger_s": 78.42564792300072,
+        "kategori": "FP_NORMAL (0 m)",
+        "lead_ke_lost_s": 361.1227899179994
+      },
+      "C-AND": {
+        "trigger_s": 357.5046522250004,
+        "kategori": "sesudah mark, 77,0 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 82.0437856159997
+      },
+      "C-MAJORITY": {
+        "trigger_s": 328.5532064730005,
+        "kategori": "sesudah mark, 105,9 s sebelum heartbeat terakhir",
+        "lead_ke_lost_s": 110.99523136799962
+      }
+    }
+  }
+}

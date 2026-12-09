@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "version": "T0-ANN-001",
+  "status": "agreed_by_user",
+  "agreed_on": "2026-11-16",
+  "config_id": "sik433-v2",
+  "rule": "t0 = elapsed_s mark hold pada titik hold terakhir sebelum titik tempat LOST heartbeat pertama terjadi (titik critical, prosedur 12.4). Titik LOST = titik hold yang sedang berlangsung atau sedang dituju saat LOST pertama.",
+  "sources": [
+    "events.jsonl (mark jarak/fase)",
+    "heartbeat_events.jsonl (LOST pertama)"
+  ],
+  "not_used": "RSSI/REMRSSI/SNR tidak dipakai agar t0 tidak melingkar dengan Hard Floor",
+  "stored_as": "Anotasi terpisah di luar field_test/data; data mentah dan events.jsonl tidak diubah (tidak memakai mark --at).",
+  "apply_to_validation": "Aturan sama diterapkan mekanis pada 2 run validasi; tidak boleh diubah sesudah melihat data validasi.",
+  "limitations": [
+    "Resolusi dibatasi jarak antar-titik (10 m run 2-3, 25 m run 1).",
+    "Jarak t0 ke LOST bervariasi; lead time ke LOST pertama dilaporkan sebagai metrik pelengkap."
+  ],
+  "sessions": [
+    {
+      "session": "20261116_193158_003208",
+      "t0_elapsed_s": 758.930496904,
+      "critical_point_m": 225,
+      "critical_mark_created_at": "2026-11-16T19:44:36.937918+07:00",
+      "lost_point_m": 250,
+      "lost_point_hold_mark_elapsed_s": 811.728980237,
+      "first_lost_effective_elapsed_s": 812.338900586,
+      "first_lost_last_heartbeat_elapsed_s": 807.338900586,
+      "t0_to_first_lost_s": 53.4,
+      "events_sha256": "ca81a97ef91c5b281ae310c3b9c40559e880610d7c913d4ba1171c903617b9d7",
+      "heartbeat_events_sha256": "19a79d8b869952c444fe30e9846077b025b4ce3f4d2bfd2966d011fa4a45e144"
+    },
+    {
+      "session": "20261116_203018_895149",
+      "t0_elapsed_s": 553.491386905,
+      "critical_point_m": 210,
+      "critical_mark_created_at": "2026-11-16T20:39:32.390108+07:00",
+      "lost_point_m": 220,
+      "lost_point_hold_mark_elapsed_s": 642.272665979,
+      "first_lost_effective_elapsed_s": 693.620890745,
+      "first_lost_last_heartbeat_elapsed_s": 688.620890745,
+      "t0_to_first_lost_s": 140.1,
+      "events_sha256": "7d10750ccda7f9c92d61fcfae273ebfd96ff1084bc7702f349f9773ddb35acbf",
+      "heartbeat_events_sha256": "6df56b534a539c5a2164821b4e3590f0ec4560dd81241d89e84b9a79c128f00f"
+    },
+    {
+      "session": "20261116_211914_807600",
+      "t0_elapsed_s": 379.1703426230001,
+      "critical_point_m": 200,
+      "critical_mark_created_at": "2026-11-16T21:25:33.978999+07:00",
+      "lost_point_m": 210,
+      "lost_point_hold_mark_elapsed_s": 492.14849272100037,
+      "first_lost_effective_elapsed_s": 498.64594554500036,
+      "first_lost_last_heartbeat_elapsed_s": 493.64594554500036,
+      "t0_to_first_lost_s": 119.5,
+      "events_sha256": "39a318fb110696caf2a64bb647a9fa8fa666f92b75afed62cd0b677662b3c2de",
+      "heartbeat_events_sha256": "f09f16786c2f06f1485d72cc53f65f29b5be7573a5c6f537c96ccebe3c89551a"
+    }
+  ]
+}

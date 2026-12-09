@@ -1,0 +1,1 @@
+tanggal,run,session_id,config_id,lokasi,operator,firmware_pixhawk,model_firmware_radio,tx_power,air_rate,serial_baud,antena_uav,antena_gcs,tinggi_uav_m,tinggi_gcs_m,orientasi,cuaca,jarak_target_m,jarak_aktual_m,elapsed_awal_s,elapsed_akhir_s,status_link,bukti_observasi_gcs,catatan

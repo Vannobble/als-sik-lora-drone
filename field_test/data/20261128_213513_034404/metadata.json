@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "recording_version": 2,
+  "session": "20261128_213513_034404",
+  "started_at": "2026-11-28T21:35:13.034730+07:00",
+  "start_epoch": 1795876513.034806,
+  "start_monotonic": 1458.873669936,
+  "boot_id": "4bdb50e5-fb7c-43ac-a3db-d92f2b8fb406",
+  "day": "2026-11-28",
+  "run": 1,
+  "config_id": "sik433-v2",
+  "site": "Lapangan Pakisaji",
+  "operator": "Hansel",
+  "weather": "",
+  "equipment_notes": "HM-TRP SiK 1.9 kedua radio; TX power 20 dBm; air speed 64; ECC on; mavlink framing on; NetID 25; 414000-433100 kHz 10 kanal; sadap Pi pada TX radio UAV -> TELEM1 Cube Orange",
+  "hardware": {
+    "flight_controller": "Pixhawk Cube Orange",
+    "radio": "SiK 433 MHz",
+    "companion": "Raspberry Pi 4B",
+    "fallback": "Dragino LoRa Shield via SPI Pi (diaktifkan recorder)"
+  },
+  "als_live": {
+    "parameters": {
+      "file": "/home/raspi/skripsi/field_test/parameter_als_v2.json",
+      "version": "PARAM-OPS-001",
+      "sha256": "d922cb92e1ebfe4a40bd67133359a3d1de06172c7071511a20af85bfef02aa98"
+    },
+    "config": "C-AND",
+    "hard_floor": {
+      "file": "/home/raspi/skripsi/field_test/hard_floor_operasional_v2.json",
+      "version": "HF-OPS-002",
+      "sha256": "cd6ca2ae09eec6a17ffe2e006d01b092e4628513c9e161611f8543b33207e84f",
+      "floors": {
+        "rssi": 77.8,
+        "remrssi": 73.4,
+        "snr_local": 19.8,
+        "snr_remote": 30.0
+      }
+    },
+    "evaluator": {
+      "alpha": 0.125,
+      "beta": 0.1,
+      "u": 4.0,
+      "mode": "C",
+      "combination": "AND",
+      "floors": {
+        "rssi": 77.8,
+        "remrssi": 73.4,
+        "snr_local": 19.8,
+        "snr_remote": 30.0
+      }
+    }
+  },
+  "lora": {
+    "mode": "trigger",
+    "trial": 231,
+    "interval_s": 1.0,
+    "cal_count": 20,
+    "config": {
+      "frequency_hz": 390000000,
+      "spreading_factor": 10,
+      "bandwidth_hz": 62500,
+      "coding_rate_denom": 5,
+      "tx_power_dbm": 20,
+      "preamble_len": 8,
+      "sync_word": 18,
+      "crc_on": true
+    },
+    "time_on_air_ms": 659.5,
+    "low_data_rate_optimize": false
+  },
+  "port": "/dev/serial0",
+  "baud": 57600,
+  "radio_type": "RADIO_STATUS",
+  "units": {
+    "rssi": "raw",
+    "remrssi": "raw",
+    "snr_local": "raw_difference",
+    "snr_remote": "raw_difference",
+    "snr_est_db_divisor": 1.9
+  },
+  "local_side": "uav",
+  "note": "",
+  "heartbeat_monitor": {
+    "source": [
+      255,
+      190
+    ],
+    "type": 6,
+    "autopilot": 8,
+    "timeout_s": 5.0,
+    "duplicate_window_s": 0.25,
+    "role": "acuan GCS menuju sisi sniff; bukan pemicu switching",
+    "path_verification": "arah/jalur RF dicatat operator pada equipment_notes atau mark"
+  },
+  "validity": "255 = invalid/unknown; raw tetap disimpan, SNR turunan kosong, tidak dipakai fitting",
+  "timing": "elapsed_s memakai monotonic pada pemrosesan serial, bukan waktu internal radio"
+}
