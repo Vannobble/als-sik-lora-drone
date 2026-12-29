@@ -118,7 +118,7 @@ def main(argv=None):
     record.add_argument("--day", type=iso_date, default=date.today().isoformat())
     record.add_argument("--run", type=positive_int, default=1)
     record.add_argument("--config-id", required=True, help="ID konfigurasi fisik, mis. sik433-v1")
-    record.add_argument("--site", default="Pakisaji, Malang")
+    record.add_argument("--site", default="Gedung F FILKOM UB")
     record.add_argument("--operator", default="")
     record.add_argument("--weather", default="")
     record.add_argument("--equipment-notes", default="", help="Firmware, power, air rate, antena, tinggi, orientasi")

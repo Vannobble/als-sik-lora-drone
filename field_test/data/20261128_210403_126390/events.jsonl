@@ -1,0 +1,3 @@
+{"elapsed_s": 29.691183201000058, "distance_m": 0.0, "state": "unknown", "phase": "hold", "note": "start tes lewat gedung", "created_at": "2026-11-28T21:04:32.818501+07:00", "retrospective": false}
+{"elapsed_s": 42.298898936000114, "distance_m": 0.0, "state": "unknown", "phase": "move", "note": "mulai greak", "created_at": "2026-11-28T21:04:45.426261+07:00", "retrospective": false}
+{"elapsed_s": 92.5398344199998, "distance_m": 0.0, "state": "unknown", "phase": "move", "note": "lewat gedung", "created_at": "2026-11-28T21:05:35.667279+07:00", "retrospective": false}

@@ -200,6 +200,11 @@ class SX127x:
         self.write_reg(REG_PAYLOAD_LENGTH, len(payload))
         self.set_mode(MODE_TX, low_freq)
 
+    def lora_active(self, frequency_hz: int) -> bool:
+        """False bila chip kembali ke bawaan (mode FSK/434 MHz) karena ter-reset."""
+        return (bool(self.read_reg(REG_OP_MODE) & MODE_LONG_RANGE)
+                and abs(self.frequency_hz() - frequency_hz) < 1000)
+
     def irq_flags(self) -> int:
         return self.read_reg(REG_IRQ_FLAGS)
 
@@ -326,8 +331,12 @@ class Gpio:
 
 
 def send_and_wait(radio: SX127x, payload: bytes, dio0=None, timeout_s: float = 5.0,
-                  clock=time.monotonic, sleep=time.sleep) -> dict:
-    """Pancarkan satu paket dan tunggu TxDone (polling RegIrqFlags)."""
+                  clock=time.monotonic, sleep=time.sleep, min_tx_s: float = 0.0) -> dict:
+    """Pancarkan satu paket dan tunggu TxDone (polling RegIrqFlags).
+
+    TxDone yang datang lebih cepat dari `min_tx_s` dianggap palsu: sesudah chip ter-reset
+    ke FSK, alamat 0x12 adalah RegRxBw sehingga bit TxDone terbaca 1 tanpa pancaran.
+    """
     t_start = clock()
     radio.start_tx(payload)
     while True:
@@ -336,13 +345,16 @@ def send_and_wait(radio: SX127x, payload: bytes, dio0=None, timeout_s: float = 5
             t_done = clock()
             level = dio0() if dio0 else None
             radio.clear_irq()
+            if t_done - t_start < min_tx_s:
+                return {"t_start": t_start, "t_done": None, "tx_done": False,
+                        "dio0_at_txdone": level, "fault": "false_txdone"}
             return {"t_start": t_start, "t_done": t_done, "tx_done": True,
                     "dio0_at_txdone": level}
         if clock() - t_start > timeout_s:
             radio.set_mode(MODE_STDBY)
             radio.clear_irq()
             return {"t_start": t_start, "t_done": None, "tx_done": False,
-                    "dio0_at_txdone": dio0() if dio0 else None}
+                    "dio0_at_txdone": dio0() if dio0 else None, "fault": "timeout"}
         sleep(0.001)
 
 
@@ -391,7 +403,7 @@ def cmd_tx(args) -> int:
                 t_ms = int((time.monotonic() - t0) * 1000)
                 pkt = encode_packet(args.trial, seq, t_ms, FLAG_BEACON)
                 wall = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
-                res = send_and_wait(radio, pkt, dio0=gpio.dio0)
+                res = send_and_wait(radio, pkt, dio0=gpio.dio0, min_tx_s=0.9 * toa / 1000)
                 tx_ms = (round((res["t_done"] - res["t_start"]) * 1000, 1)
                          if res["tx_done"] else "")
                 w.writerow([wall, args.trial, seq, t_ms, FLAG_BEACON, pkt.hex(),

@@ -32,11 +32,13 @@ from src.decision import combine_decision, evaluate_parameter  # noqa: E402
 import lora_sx127x as lx  # noqa: E402
 
 FLAG_RETRO = 0x04  # trigger logis terjadi sebelum move (FP_NORMAL), dipancarkan saat move
+MAX_TX_RETRIES = 1
 LORA_MODES = ("off", "beacon", "trigger")
 TX_FIELDS = ("wall_epoch", "trial", "seq", "flags", "t_ms", "tx_start_elapsed_s",
              "tx_done_elapsed_s", "tx_ms", "tx_done", "dio0_at_txdone",
              "sik_rssi", "sik_remrssi", "sik_noise", "sik_remnoise",
-             "trigger_logical_elapsed_s", "trigger_decision_elapsed_s", "payload_hex")
+             "trigger_logical_elapsed_s", "trigger_decision_elapsed_s", "payload_hex",
+             "tx_attempts")
 
 
 def sha256(path):
@@ -188,11 +190,14 @@ class LiveAls:
 class LoRaBeacon:
     """Thread pemancar. send(payload) -> dict hasil seperti lx.send_and_wait."""
 
-    def __init__(self, send, mode, trial, interval, elapsed, on_sent):
+    def __init__(self, send, mode, trial, interval, elapsed, on_sent, recover=None,
+                 on_recovery=None):
         if mode not in ("beacon", "trigger"):
             raise ValueError("mode LoRa harus beacon/trigger")
         self.send, self.mode, self.trial = send, mode, trial
         self.interval, self.elapsed, self.on_sent = float(interval), elapsed, on_sent
+        self.recover = recover
+        self.on_recovery = on_recovery or (lambda info: None)
         self._lock = threading.Lock()
         self._wake = threading.Event()
         self._stop = threading.Event()
@@ -252,9 +257,24 @@ class LoRaBeacon:
             self.error = repr(exc)
 
     def _send_one(self, flags, sik, first_trig=None):
-        t_start = self.elapsed()
-        payload = lx.encode_packet(self.trial, self.sent, int(t_start * 1000), flags, sik)
-        res = self.send(payload)
+        """Kirim satu paket; bila pancaran tidak sah, pulihkan radio lalu ulangi sekali."""
+        attempt = 0
+        while True:
+            attempt += 1
+            t_start = self.elapsed()
+            payload = lx.encode_packet(self.trial, self.sent, int(t_start * 1000), flags, sik)
+            res = self.send(payload)
+            if res.get("tx_done") or self.recover is None or attempt > MAX_TX_RETRIES:
+                break
+            error = None
+            try:
+                self.recover()
+            except Exception as exc:  # radio belum menjawab; dicoba lagi pada paket berikutnya
+                error = repr(exc)
+            self.on_recovery({"seq": self.sent, "fault": res.get("fault"),
+                              "ok": error is None, "error": error})
+            if error is not None:
+                break
         t_done = self.elapsed()
         self.on_sent({"wall_epoch": time.time(), "trial": self.trial, "seq": self.sent,
                       "flags": flags, "t_ms": int(t_start * 1000),
@@ -267,7 +287,7 @@ class LoRaBeacon:
                       "sik_noise": sik[2], "sik_remnoise": sik[3],
                       "trigger_logical_elapsed_s": first_trig["logical_elapsed_s"] if first_trig else "",
                       "trigger_decision_elapsed_s": first_trig.get("decision_elapsed_s", "") if first_trig else "",
-                      "payload_hex": payload.hex()})
+                      "payload_hex": payload.hex(), "tx_attempts": attempt})
         self.sent += 1
         return t_start
 
@@ -332,7 +352,14 @@ class AlsLive:
         self.tx_file.flush()
         if row["trigger_logical_elapsed_s"] != "":
             self.log("LORA_FIRST_TRIGGER_TX", seq=row["seq"], tx_start_elapsed_s=row["tx_start_elapsed_s"],
-                     tx_done_elapsed_s=row["tx_done_elapsed_s"], flags=row["flags"])
+                     tx_done_elapsed_s=row["tx_done_elapsed_s"], flags=row["flags"],
+                     tx_done=row["tx_done"], tx_attempts=row["tx_attempts"])
+
+    def on_recovery(self, info):
+        self.log("LORA_RECOVERY", **info)
+        print(f"[LORA] pancaran seq {info['seq']} tidak sah ({info['fault']}); "
+              + ("radio diatur ulang" if info["ok"] else f"pemulihan gagal: {info['error']}"),
+              flush=True)
 
     def _fire(self, trig, values):
         trig["decision_elapsed_s"] = self.elapsed()
@@ -426,17 +453,28 @@ class LoRaHardware:
             raise
         self.radio = lx.SX127x(self.spi)
         try:
-            self.gpio.pulse_reset()
-            version = self.radio.version()
-            if version != lx.EXPECTED_VERSION:
-                raise OSError(f"LoRa RegVersion 0x{version:02X}, bukan 0x12; cek wiring/catu")
-            self.radio.configure(self.cfg)
+            self.recover()
         except Exception:
             self.close()
             raise
 
+    def recover(self):
+        """Reset chip, cek identitas, dan tulis ulang profil radio. Tidak memancar."""
+        self.gpio.pulse_reset()
+        version = self.radio.version()
+        if version != lx.EXPECTED_VERSION:
+            raise OSError(f"LoRa RegVersion 0x{version:02X}, bukan 0x12; cek wiring/catu")
+        self.radio.configure(self.cfg)
+        if not self.radio.lora_active(self.cfg.frequency_hz):
+            raise OSError("LoRa tidak masuk mode LoRa sesudah dikonfigurasi")
+
     def send(self, payload):
-        return lx.send_and_wait(self.radio, payload, dio0=self.gpio.dio0)
+        if not self.radio.lora_active(self.cfg.frequency_hz):
+            return {"tx_done": False, "t_start": None, "t_done": None,
+                    "dio0_at_txdone": None, "fault": "radio_reset"}
+        toa_s = lx.airtime_ms(len(payload), self.cfg) / 1000
+        return lx.send_and_wait(self.radio, payload, dio0=self.gpio.dio0,
+                                timeout_s=2 * toa_s, min_tx_s=0.9 * toa_s)
 
     def describe(self):
         return {"config": self.cfg.__dict__,

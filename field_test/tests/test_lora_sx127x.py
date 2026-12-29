@@ -147,6 +147,68 @@ class TxTest(unittest.TestCase):
         self.assertEqual(rc, 2)
 
 
+class ResettableSpi:
+    """SX127x tiruan: bit LongRange hanya berubah saat SLEEP; 0x12 = RegRxBw saat FSK."""
+    DEFAULT = {lx.REG_VERSION: 0x12, lx.REG_OP_MODE: 0x09, lx.REG_FRF_MSB: 0x6C,
+               lx.REG_FRF_MID: 0x80, lx.REG_FRF_LSB: 0x00, 0x12: 0x15}
+
+    def __init__(self):
+        self.fsk_tx = 0
+        self.reset()
+
+    def reset(self):
+        self.regs = dict(self.DEFAULT)
+
+    def xfer2(self, data):
+        addr, value = data[0] & 0x7F, data[1]
+        lora = bool(self.regs[lx.REG_OP_MODE] & 0x80)
+        if not data[0] & 0x80:
+            return [0, self.regs.get(addr, 0)]
+        if len(data) > 2:
+            return [0] * len(data)
+        if addr == lx.REG_OP_MODE:
+            if self.regs[addr] & 0x07 != lx.MODE_SLEEP:
+                value = (value & 0x7F) | (self.regs[addr] & 0x80)
+            self.regs[addr] = value
+            if value & 0x07 == lx.MODE_TX:
+                if value & 0x80:
+                    self.regs[0x12] = self.regs.get(0x12, 0) | lx.IRQ_TX_DONE
+                else:
+                    self.fsk_tx += 1
+        elif addr == 0x12:
+            self.regs[addr] = (self.regs.get(addr, 0) & ~value) if lora else value & 0x1F
+        else:
+            self.regs[addr] = value
+        return [0, 0]
+
+
+class ChipResetTest(unittest.TestCase):
+    def setUp(self):
+        self.spi = ResettableSpi()
+        self.radio = lx.SX127x(self.spi)
+        self.cfg = lx.LoRaConfig()
+        self.radio.configure(self.cfg)
+
+    def test_lora_active_detects_reset(self):
+        self.assertTrue(self.radio.lora_active(self.cfg.frequency_hz))
+        self.spi.reset()
+        self.assertFalse(self.radio.lora_active(self.cfg.frequency_hz))
+
+    def test_reset_chip_gives_false_txdone_that_is_rejected(self):
+        self.spi.reset()
+        t = iter([0.0, 0.001] * 2)
+        old = lx.send_and_wait(self.radio, b"x" * 17, clock=lambda: next(t))
+        self.assertTrue(old["tx_done"])  # perilaku lama: seolah terkirim dalam 1 ms
+        res = lx.send_and_wait(self.radio, b"x" * 17, clock=lambda: next(t), min_tx_s=0.59)
+        self.assertFalse(res["tx_done"])
+        self.assertEqual(res["fault"], "false_txdone")
+
+    def test_normal_duration_accepted(self):
+        t = iter([0.0, 0.66])
+        res = lx.send_and_wait(self.radio, b"x" * 17, clock=lambda: next(t), min_tx_s=0.59)
+        self.assertTrue(res["tx_done"])
+
+
 class ResetTest(unittest.TestCase):
     def test_reset_restores_default_frequency(self):
         spi = FakeSpi()

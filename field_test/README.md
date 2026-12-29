@@ -108,7 +108,7 @@ laporan sukses 8 Oktober; gunakan `--baud` jika konfigurasi aktual berubah.
 /home/raspi/skripsi/venv/bin/python field_test/field_test.py record \
   --port /dev/serial0 --baud 57600 \
   --config-id sik433-v1 --run 1 \
-  --site "Lapangan Pakisaji" --operator "Hansel" \
+  --site "Gedung F FILKOM UB" --operator "Hansel" \
   --weather "isi cuaca dan kondisi angin aktual" \
   --equipment-notes "isi model/firmware radio, TX power, air rate, antena, tinggi dan orientasi aktual"
 ```

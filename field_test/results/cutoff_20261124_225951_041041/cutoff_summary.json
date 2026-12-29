@@ -1,0 +1,394 @@
+{
+  "session": "20261124_225951_041041",
+  "tlog": [
+    "logs/uji2_20261124/run1_trial201/2026-11-24 22-58-22.tlog"
+  ],
+  "sync": "field_test/results/sync_20261124_225951_041041/sync_summary.json",
+  "trial": "201",
+  "rule": {
+    "min_cutoff_s": 10.0,
+    "tlog_timeout_s": 5.0,
+    "pi_lost_time": "effective_elapsed_s (last heartbeat + timeout)",
+    "first": "putus pertama yang mulai >= mark move pertama"
+  },
+  "uav_sysid": 1,
+  "move_s": 196.71475713400014,
+  "session_end_s": 2682.775844913,
+  "n_tlog_msgs": 109854,
+  "n_uav_msgs_in_session": 93319,
+  "clock": {
+    "offset_s": 1795535990.3026192,
+    "drift_ppm": -5.647394424144911,
+    "sync_span_s": [
+      196.912,
+      2682.113
+    ],
+    "resid_abs_median_ms": 2.3369789123535156,
+    "resid_abs_max_ms": 14.665365219116211,
+    "note": "ketidakpastian pemetaan tlog->Pi ≈ resid sinkron + jitter tetap Uno/USB (tidak terukur terpisah)"
+  },
+  "first_cutoff": {
+    "start_s": 1349.6765435228485,
+    "duration_s": 16.832132371734815,
+    "censored": false,
+    "pi_lost_start_s": 1335.98425666,
+    "tlog_gap_start_s": 1349.6765435228485,
+    "extrapolated": false
+  },
+  "n_cutoffs": 2,
+  "cutoffs": [
+    {
+      "start": 1349.6765435228485,
+      "end": 1366.5086758945833,
+      "duration_s": 16.832132371734815,
+      "censored": false,
+      "pi_lost_start": 1335.98425666,
+      "tlog_gap_start": 1349.6765435228485
+    },
+    {
+      "start": 1374.9389883501017,
+      "end": 1691.3026091330544,
+      "duration_s": 316.3636207829527,
+      "censored": false,
+      "pi_lost_start": 1335.98425666,
+      "tlog_gap_start": 1374.9389883501017
+    }
+  ],
+  "pi_lost_episodes": [
+    {
+      "pi_lost_start": 665.0259162110001,
+      "pi_lost_end": 669.9170328989999,
+      "pi_lost_duration_s": 4.891116687999784,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1118.967185123,
+      "pi_lost_end": 1118.983620816,
+      "pi_lost_duration_s": 0.016435692999948515,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1147.880084416,
+      "pi_lost_end": 1150.9519659019998,
+      "pi_lost_duration_s": 3.071881485999711,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1172.0778152080002,
+      "pi_lost_end": 1173.9322211079998,
+      "pi_lost_duration_s": 1.8544058999996196,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1182.8306856929999,
+      "pi_lost_end": 1185.916951665,
+      "pi_lost_duration_s": 3.086265972000092,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1201.098764681,
+      "pi_lost_end": 1202.94863791,
+      "pi_lost_duration_s": 1.849873228999968,
+      "pi_censored": false,
+      "overlap_start": 1202.282191250418,
+      "overlap_duration_s": 0.6664466595818794,
+      "overlap_censored": false,
+      "after_move": true,
+      "reason": "KEDIP_<10s"
+    },
+    {
+      "pi_lost_start": 1207.968982797,
+      "pi_lost_end": 1209.927090434,
+      "pi_lost_duration_s": 1.958107637000012,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1220.8908638090002,
+      "pi_lost_end": 1225.103192686,
+      "pi_lost_duration_s": 4.212328876999891,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1236.990444478,
+      "pi_lost_end": 1243.9565118589999,
+      "pi_lost_duration_s": 6.9660673809999025,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1263.9251469770002,
+      "pi_lost_end": 1266.9089453870001,
+      "pi_lost_duration_s": 2.983798409999963,
+      "pi_censored": false,
+      "overlap_start": 1266.7710064482217,
+      "overlap_duration_s": 0.1379389387784613,
+      "overlap_censored": false,
+      "after_move": true,
+      "reason": "KEDIP_<10s"
+    },
+    {
+      "pi_lost_start": 1271.9089453870001,
+      "pi_lost_end": 1278.8849975859998,
+      "pi_lost_duration_s": 6.976052198999696,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1283.8849975859998,
+      "pi_lost_end": 1286.9697225579998,
+      "pi_lost_duration_s": 3.0847249720000036,
+      "pi_censored": false,
+      "overlap_start": 1283.9704424931847,
+      "overlap_duration_s": 2.9992800648151388,
+      "overlap_censored": false,
+      "after_move": true,
+      "reason": "KEDIP_<10s"
+    },
+    {
+      "pi_lost_start": 1291.9816229120001,
+      "pi_lost_end": 1330.98425666,
+      "pi_lost_duration_s": 39.00263374799988,
+      "pi_censored": false,
+      "overlap_start": 1304.7365118776597,
+      "overlap_duration_s": 3.1079266194242336,
+      "overlap_censored": false,
+      "after_move": true,
+      "reason": "KEDIP_<10s"
+    },
+    {
+      "pi_lost_start": 1335.98425666,
+      "pi_lost_end": 1699.857119074,
+      "pi_lost_duration_s": 363.8728624139999,
+      "pi_censored": false,
+      "overlap_start": 1374.9389883501017,
+      "overlap_duration_s": 316.3636207829527,
+      "overlap_censored": false,
+      "after_move": true,
+      "reason": "PUTUS"
+    },
+    {
+      "pi_lost_start": 1709.3984242420001,
+      "pi_lost_end": 1711.360844452,
+      "pi_lost_duration_s": 1.962420209999891,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1720.9794025659999,
+      "pi_lost_end": 1722.933921629,
+      "pi_lost_duration_s": 1.9545190630001343,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1727.9450413079999,
+      "pi_lost_end": 1731.0165657889997,
+      "pi_lost_duration_s": 3.0715244809998694,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1742.8910296519998,
+      "pi_lost_end": 1745.864218826,
+      "pi_lost_duration_s": 2.973189174000254,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1750.989183605,
+      "pi_lost_end": 1755.0996839519999,
+      "pi_lost_duration_s": 4.110500346999743,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1763.092916216,
+      "pi_lost_end": 1765.004099671,
+      "pi_lost_duration_s": 1.9111834549999003,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1770.015481418,
+      "pi_lost_end": 1771.272244628,
+      "pi_lost_duration_s": 1.2567632099999173,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1779.969898034,
+      "pi_lost_end": 1797.053763369,
+      "pi_lost_duration_s": 17.083865335000155,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1840.053009842,
+      "pi_lost_end": 1841.0104207489999,
+      "pi_lost_duration_s": 0.9574109069999395,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 1910.3823733139998,
+      "pi_lost_end": 1910.9150522669997,
+      "pi_lost_duration_s": 0.5326789529999587,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 2000.9436146900002,
+      "pi_lost_end": 2003.1196065669997,
+      "pi_lost_duration_s": 2.175991876999433,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 2017.093426813,
+      "pi_lost_end": 2017.107952537,
+      "pi_lost_duration_s": 0.014525724000122864,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    },
+    {
+      "pi_lost_start": 2306.1306519209998,
+      "pi_lost_end": 2307.075864862,
+      "pi_lost_duration_s": 0.9452129410001362,
+      "pi_censored": false,
+      "overlap_start": null,
+      "overlap_duration_s": 0.0,
+      "overlap_censored": null,
+      "after_move": true,
+      "reason": "LOST_TANPA_TLOG_KOSONG"
+    }
+  ],
+  "tlog_gaps": [
+    {
+      "start": 1202.282191250418,
+      "end": 1203.0302176578657,
+      "censored": false
+    },
+    {
+      "start": 1266.7710064482217,
+      "end": 1267.546694097012,
+      "censored": false
+    },
+    {
+      "start": 1283.9704424931847,
+      "end": 1291.6543241197182,
+      "censored": false
+    },
+    {
+      "start": 1304.7365118776597,
+      "end": 1307.844438497084,
+      "censored": false
+    },
+    {
+      "start": 1349.6765435228485,
+      "end": 1366.5086758945833,
+      "censored": false
+    },
+    {
+      "start": 1374.9389883501017,
+      "end": 1691.3026091330544,
+      "censored": false
+    },
+    {
+      "start": 1717.5974023591543,
+      "end": 1718.3335688058253,
+      "censored": false
+    }
+  ],
+  "warnings": []
+}

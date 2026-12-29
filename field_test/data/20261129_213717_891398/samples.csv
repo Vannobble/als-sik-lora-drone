@@ -1,0 +1,1 @@
+epoch,elapsed_s,sysid,compid,message_type,sequence,rssi,remrssi,noise,remnoise,snr_local,snr_remote,snr_local_est_db,snr_remote_est_db,rxerrors,fixed,txbuf,radio_gap_s,valid_radio,invalid_reason

@@ -1,0 +1,95 @@
+{
+  "elapsed_s": 85.69315601900007,
+  "radio_type": "RADIO_STATUS",
+  "selected_source": [
+    51,
+    68
+  ],
+  "samples": 53,
+  "valid_radio_samples": 53,
+  "messages": {
+    "RADIO": 53,
+    "RADIO_STATUS": 53,
+    "HEARTBEAT": 108,
+    "TIMESYNC": 4,
+    "COMMAND_LONG": 6,
+    "AUTOPILOT_VERSION_REQUEST": 3,
+    "REQUEST_DATA_STREAM": 20
+  },
+  "sources": {
+    "51:68:RADIO": 53,
+    "51:68:RADIO_STATUS": 53,
+    "255:190:HEARTBEAT": 108,
+    "255:190:TIMESYNC": 4,
+    "255:190:COMMAND_LONG": 6,
+    "255:190:AUTOPILOT_VERSION_REQUEST": 3,
+    "255:190:REQUEST_DATA_STREAM": 20
+  },
+  "bad_data": 7,
+  "unknown": 0,
+  "invalid_radio": 0,
+  "parser_errors": 0,
+  "last_radio_age_s": 32.27261219000002,
+  "last_values": {
+    "rssi": 183.0,
+    "remrssi": 189.0,
+    "noise": 55.0,
+    "remnoise": 31.0,
+    "snr_local": 128.0,
+    "snr_remote": 158.0,
+    "snr_local_est_db": 67.36842105263158,
+    "snr_remote_est_db": 83.15789473684211
+  },
+  "last_invalid_reason": "",
+  "last_valid_radio_age_s": 32.27261219000002,
+  "heartbeat": {
+    "status": "LOST",
+    "source": [
+      255,
+      190
+    ],
+    "timeout_s": 5.0,
+    "duplicate_window_s": 0.25,
+    "age_s": 32.38349908400005,
+    "first_heartbeat_elapsed_s": 0.3179879459999029,
+    "last_heartbeat_elapsed_s": 53.30965693500002,
+    "matched_messages": 108,
+    "accepted_messages": 108,
+    "duplicate_messages": 0,
+    "ignored_messages": 0,
+    "loss_episodes": 1,
+    "recoveries": 0,
+    "gap_stats_s": {
+      "n": 107,
+      "min": 0.0004721140001038293,
+      "p05": 0.0010920443999566487,
+      "median": 0.21188446499991187,
+      "p95": 1.1190013832000205,
+      "max": 1.2218192860000272,
+      "mean": 0.49524924288785155
+    },
+    "active_outage_after_timeout_s": 27.38349908400005
+  },
+  "max_radio_gap_s": 2.0482046170000103,
+  "als_live": {
+    "config": "C-AND",
+    "trigger": null,
+    "move_elapsed_s": null,
+    "base_elapsed_s": null,
+    "warmup_n": null,
+    "lora_sent": 20,
+    "lora_cal_sent": 20,
+    "lora_error": null
+  },
+  "ended_at": "2026-11-28T20:06:28.551722+07:00",
+  "error": null,
+  "radio_gap_stats_s": {
+    "n": 52,
+    "min": 0.8181224730001304,
+    "p05": 0.9182231107999428,
+    "median": 1.0186938995000219,
+    "p95": 1.1194272734500488,
+    "max": 2.0482046170000103,
+    "mean": 1.021214651307695
+  }
+}

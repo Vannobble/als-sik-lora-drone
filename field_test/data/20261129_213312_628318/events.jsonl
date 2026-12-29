@@ -1,0 +1,3 @@
+{"elapsed_s": 11.02357989699999, "distance_m": 0.0, "state": "unknown", "phase": "hold", "note": "Menetap 0 m; kondisi belum dinilai", "created_at": "2026-11-29T21:33:23.652819+07:00", "retrospective": false}
+{"elapsed_s": 115.38784602500004, "distance_m": 0.0, "state": "unknown", "phase": "move", "note": "Mulai bergerak dari titik 0 m", "created_at": "2026-11-29T21:35:08.017043+07:00", "retrospective": false}
+{"elapsed_s": 124.37542079600007, "distance_m": 0.0, "state": "unknown", "phase": "move", "note": "lewat gedung", "created_at": "2026-11-29T21:35:17.004732+07:00", "retrospective": false}

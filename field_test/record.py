@@ -261,7 +261,9 @@ def run(args):
                     beacon = None
                     if hardware is not None:
                         beacon = LoRaBeacon(hardware.send, lora_mode, args.lora_trial,
-                                            args.lora_interval, session_elapsed, lambda row: als.on_tx(row))
+                                            args.lora_interval, session_elapsed, lambda row: als.on_tx(row),
+                                            recover=hardware.recover,
+                                            on_recovery=lambda info: als.on_recovery(info))
                     als = AlsLive(directory, als_kwargs, als_manifest, session_elapsed, beacon,
                                   cal_count=lora_cal)
                     print(f"ALS live {als_name} aktif; LoRa={lora_mode}"

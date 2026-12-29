@@ -1,0 +1,74 @@
+{
+  "elapsed_s": 296.49182736500006,
+  "radio_type": "RADIO_STATUS",
+  "selected_source": [
+    51,
+    68
+  ],
+  "samples": 131,
+  "valid_radio_samples": 131,
+  "messages": {
+    "HEARTBEAT": 209,
+    "RADIO": 131,
+    "RADIO_STATUS": 131,
+    "TIMESYNC": 9,
+    "COMMAND_LONG": 8,
+    "AUTOPILOT_VERSION_REQUEST": 4,
+    "REQUEST_DATA_STREAM": 68
+  },
+  "sources": {
+    "255:190:HEARTBEAT": 209,
+    "51:68:RADIO": 131,
+    "51:68:RADIO_STATUS": 131,
+    "255:190:TIMESYNC": 9,
+    "255:190:COMMAND_LONG": 8,
+    "255:190:AUTOPILOT_VERSION_REQUEST": 4,
+    "255:190:REQUEST_DATA_STREAM": 68
+  },
+  "bad_data": 82,
+  "unknown": 0,
+  "invalid_radio": 0,
+  "parser_errors": 0,
+  "last_radio_age_s": 0.3029520939999202,
+  "last_values": {
+    "rssi": 200.0,
+    "remrssi": 188.0,
+    "noise": 58.0,
+    "remnoise": 34.0,
+    "snr_local": 142.0,
+    "snr_remote": 154.0,
+    "snr_local_est_db": 74.73684210526316,
+    "snr_remote_est_db": 81.05263157894737
+  },
+  "last_invalid_reason": "",
+  "last_valid_radio_age_s": 0.3029520939999202,
+  "heartbeat": {
+    "status": "CONNECTED",
+    "source": [
+      255,
+      190
+    ],
+    "timeout_s": 5.0,
+    "duplicate_window_s": 0.25,
+    "age_s": 0.5059459920003064,
+    "first_heartbeat_elapsed_s": 144.97024157999977,
+    "last_heartbeat_elapsed_s": 295.98588137299976,
+    "matched_messages": 209,
+    "accepted_messages": 209,
+    "duplicate_messages": 0,
+    "ignored_messages": 0,
+    "loss_episodes": 3,
+    "recoveries": 3,
+    "gap_stats_s": {
+      "n": 208,
+      "min": 0.0005494870001712115,
+      "p05": 0.0011067719999573455,
+      "median": 0.7577836294999543,
+      "p95": 2.035754950700107,
+      "max": 10.069690598999841,
+      "mean": 0.7260367297740384
+    },
+    "active_outage_after_timeout_s": null
+  },
+  "max_radio_gap_s": 5.913257758999862
+}

@@ -1,0 +1,33 @@
+| 210 | 28 Nov | 99,2 | 172,7 | 165,4 | sesudah LOST | LOST ketika sinyal masih kuat (RSSI sekitar 175); pemancar LoRa gagal
+| 211 | 28 Nov | 22,1 | – | 47,7 | MISS | LOST ketika sinyal masih kuat (RSSI sekitar 160)
+| 212 | 28 Nov | 331,4 | 425,8 | 438,5 | sebelum LOST (lead 12,6 s) | pemancar LoRa gagal
+| 213 | 28 Nov | 151,9 | 152,1 | – | alarm saat diam di 0 m | paruh kedua warm-up; pemancar LoRa gagal
+| 214 | 28 Nov | – | – | – | tidak dimulai | dihentikan sebelum mulai bergerak
+| 215 | 28 Nov | 60,5 | 148,2 | 170,1 | sebelum LOST (lead 21,9 s) | pemancar LoRa gagal
+| 216 | 28 Nov | 52,5 | 52,6 | – | alarm saat diam di 0 m | paruh kedua warm-up; pemancar LoRa gagal
+| 217 | 28 Nov | 78,2 | 78,3 | – | alarm saat diam di 0 m | paruh kedua warm-up
+| 218 | 28 Nov | – | – | – | tidak dimulai | dihentikan sebelum mulai bergerak
+| 219 | 28 Nov | 78,3 | 79,8 | – | terpicu, tanpa LOST | tanpa mark kejadian
+| 220 | 28 Nov | 53,8 | 61,7 | – | terpicu, tanpa LOST | tanpa mark kejadian
+| 221 | 28 Nov | 81,5 | 89,0 | – | terpicu, tanpa LOST | tanpa mark kejadian
+| 222 | 28 Nov | 93,3 | 93,3 | – | alarm saat diam di 0 m | paruh kedua warm-up; pemancar LoRa gagal
+| 223 | 28 Nov | 77,4 | – | 247,6 | MISS | RSSI 80–89, di atas Batas Ambang, saat LOST
+| 224 | 28 Nov | 108,0 | 108,2 | – | alarm saat diam di 0 m | paruh kedua warm-up
+| 225 | 28 Nov | 42,3 | 190,7 | 191,1 | sebelum LOST (lead 0,4 s) | trigger 4,6 s sesudah heartbeat terakhir; pemancar LoRa gagal
+| 226 | 28 Nov | – | – | – | tidak dimulai | dihentikan sebelum mulai bergerak
+| 227 | 28 Nov | 39,5 | 168,7 | 171,6 | sebelum LOST (lead 2,8 s) | LOST singkat 81,4 s sebelum mark kejadian; disajikan pada Bab 6 sebagai Gedung 2
+| 228 | 28 Nov | – | – | – | tidak dimulai | dihentikan sebelum mulai bergerak
+| 229 | 28 Nov | 25,6 | 33,6 | – | terpicu, tanpa LOST | antena sengaja dicabut (gangguan buatan)
+| 230 | 28 Nov | – | – | – | tidak dimulai | dihentikan sebelum mulai bergerak
+| 231 | 28 Nov | 175,5 | 271,2 | 276,4 | sebelum LOST (lead 5,2 s) | disajikan pada Bab 6 sebagai Gedung 1; pemancar LoRa gagal
+| 232 | 28 Nov | 147,0 | 279,4 | 281,0 | sebelum LOST (lead 1,5 s) | pemancar LoRa gagal
+| 233 | 29 Nov | 186,7 | – | – | tidak terpicu | melewati Gedung F; tanpa trigger dan tanpa LOST
+| 234 | 29 Nov | 140,6 | 328,9 | 334,4 | sebelum LOST (lead 5,5 s) | melewati Gedung F; pemancar LoRa gagal
+| 235 | 29 Nov | 163,8 | – | – | tidak terpicu | melewati Gedung F; tanpa trigger dan tanpa LOST
+| 236 | 29 Nov | 83,5 | 103,6 | 115,0 | sebelum LOST (lead 11,4 s) | turun lift; disajikan pada Bab 6 sebagai Lift 2
+| 237 | 29 Nov | 102,4 | 108,6 | – | terpicu, tanpa LOST | turun lift; tanpa mark kejadian
+| 238 | 29 Nov | 115,4 | 138,9 | 139,9 | sebelum LOST (lead 1,0 s) | turun lift; trigger oleh Batas Ambang
+| 239 | 29 Nov | – | – | – | tidak dimulai | turun lift; dihentikan sebelum mulai bergerak
+| 240 | 29 Nov | – | – | – | tidak dimulai | turun lift; dihentikan sebelum mulai bergerak
+| 241 | 29 Nov | 133,5 | 183,7 | 188,6 | sebelum LOST (lead 5,0 s) | turun lift; pencatat penerima di laptop tidak merekam
+| 242 | 29 Nov | 54,1 | 69,3 | 91,2 | sebelum LOST (lead 21,9 s) | turun lift; disajikan pada Bab 6 sebagai Lift 1

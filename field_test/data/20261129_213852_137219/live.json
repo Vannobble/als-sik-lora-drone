@@ -1,0 +1,43 @@
+{
+  "elapsed_s": 18.26042446700012,
+  "radio_type": "RADIO_STATUS",
+  "selected_source": [
+    51,
+    68
+  ],
+  "samples": 0,
+  "valid_radio_samples": 0,
+  "messages": {},
+  "sources": {},
+  "bad_data": 0,
+  "unknown": 0,
+  "invalid_radio": 0,
+  "parser_errors": 0,
+  "last_radio_age_s": null,
+  "last_values": null,
+  "last_invalid_reason": "",
+  "last_valid_radio_age_s": null,
+  "heartbeat": {
+    "status": "WAITING",
+    "source": [
+      255,
+      190
+    ],
+    "timeout_s": 5.0,
+    "duplicate_window_s": 0.25,
+    "age_s": null,
+    "first_heartbeat_elapsed_s": null,
+    "last_heartbeat_elapsed_s": null,
+    "matched_messages": 0,
+    "accepted_messages": 0,
+    "duplicate_messages": 0,
+    "ignored_messages": 0,
+    "loss_episodes": 0,
+    "recoveries": 0,
+    "gap_stats_s": {
+      "n": 0
+    },
+    "active_outage_after_timeout_s": null
+  },
+  "max_radio_gap_s": null
+}

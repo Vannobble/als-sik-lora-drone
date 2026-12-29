@@ -1,0 +1,35 @@
+210	165.4	telat	MISS	MISS	MISS	telat	telat	MISS
+211	47.7	MISS	MISS	MISS	MISS	MISS	MISS	MISS
+212	438.5	12.7	10.6	7.8	telat	12.7	diam	10.6
+213	None	diam	-	-	-	diam	diam	-
+215	170.1	21.9	14.8	telat	telat	21.9	23.9	telat
+216	None	diam	-	-	-	diam	diam	-
+217	None	diam	-	-	-	diam	diam	-
+219	None	noLOST	-	-	-	noLOST	noLOST	-
+220	None	noLOST	-	-	-	noLOST	noLOST	-
+221	None	noLOST	-	-	-	noLOST	noLOST	-
+222	None	diam	-	-	-	diam	diam	-
+223	247.6	MISS	23.6	16.7	MISS	MISS	16.7	MISS
+224	None	diam	-	-	-	diam	diam	-
+225	191.1	MISS	41.5	29.3	0.4	0.4	29.3	0.4
+227	171.6	MISS	10.8	7.3	2.9	2.9	7.3	10.8
+229	None	noLOST	-	-	-	noLOST	noLOST	-
+231	276.4	MISS	13.9	5.2	5.2	5.2	97.9	5.2
+232	281.0	MISS	13.1	2.8	1.6	1.6	2.8	2.8
+233	None	-	noLOST	-	-	-	noLOST	-
+234	334.4	MISS	94.6	27.1	5.5	5.5	27.1	27.1
+235	None	-	noLOST	noLOST	-	-	noLOST	noLOST
+236	115.0	11.4	8.5	telat	telat	11.4	12.5	4.5
+237	None	noLOST	noLOST	-	-	noLOST	noLOST	noLOST
+238	139.9	MISS	6.5	5.5	1.0	1.0	18.4	2.2
+241	188.6	MISS	9.5	4.9	4.9	4.9	20.6	4.9
+242	91.2	21.9	16.9	11.9	5.0	21.9	32.8	16.9
+tidak ketemu [] n 26 LOST 14
+kolom ['A-AND', 'B-OR', 'B-MAJORITY', 'B-AND', 'C-AND', 'C-MAJORITY', 'RSSI']
+A-AND {'diam': 5, 'tanpaLOST': 5, 'telat': 1, 'miss': 9, 'sebelumLOST': 4, 'sebelumHB': 4, 'sebelumMark': 0} [11.4, 12.7, 21.9, 21.9]
+B-OR {'diam': 0, 'tanpaLOST': 3, 'telat': 0, 'miss': 2, 'sebelumLOST': 12, 'sebelumHB': 12, 'sebelumMark': 0} [6.5, 8.5, 9.5, 10.6, 10.8, 13.1, 13.9, 14.8, 16.9, 23.6, 41.5, 94.6]
+B-MAJORITY {'diam': 0, 'tanpaLOST': 1, 'telat': 2, 'miss': 2, 'sebelumLOST': 10, 'sebelumHB': 8, 'sebelumMark': 0} [2.8, 4.9, 5.2, 5.5, 7.3, 7.8, 11.9, 16.7, 27.1, 29.3]
+B-AND {'diam': 0, 'tanpaLOST': 0, 'telat': 3, 'miss': 3, 'sebelumLOST': 8, 'sebelumHB': 2, 'sebelumMark': 0} [0.4, 1.0, 1.6, 2.9, 4.9, 5.0, 5.2, 5.5]
+C-AND {'diam': 5, 'tanpaLOST': 5, 'telat': 1, 'miss': 2, 'sebelumLOST': 11, 'sebelumHB': 6, 'sebelumMark': 0} [0.4, 1.0, 1.6, 2.9, 4.9, 5.2, 5.5, 11.4, 12.7, 21.9, 21.9]
+C-MAJORITY {'diam': 6, 'tanpaLOST': 7, 'telat': 1, 'miss': 1, 'sebelumLOST': 11, 'sebelumHB': 10, 'sebelumMark': 0} [2.8, 7.3, 12.5, 16.7, 18.4, 20.6, 23.9, 27.1, 29.3, 32.8, 97.9]
+RSSI {'diam': 0, 'tanpaLOST': 2, 'telat': 1, 'miss': 3, 'sebelumLOST': 10, 'sebelumHB': 5, 'sebelumMark': 0} [0.4, 2.2, 2.8, 4.5, 4.9, 5.2, 10.6, 10.8, 16.9, 27.1]

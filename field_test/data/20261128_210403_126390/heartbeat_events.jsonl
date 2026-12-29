@@ -1,0 +1,3 @@
+{"event_id": 1, "epoch": 1795874644.2484815, "event": "HEARTBEAT_CONNECTED", "elapsed_s": 1.1217762090000178, "effective_elapsed_s": 1.1217762090000178, "source": [255, 190]}
+{"event_id": 2, "epoch": 1795874834.2468164, "event": "HEARTBEAT_LOST", "elapsed_s": 191.1201089389997, "effective_elapsed_s": 191.10372706099997, "timeout_s": 5.0, "last_heartbeat_elapsed_s": 186.10372706099997, "observed_delay_s": 0.016381877999720018, "loss_episode": 1, "source": [255, 190]}
+{"event_id": 3, "epoch": 1795874911.388236, "event": "HEARTBEAT_RECOVERED", "elapsed_s": 268.2615309099997, "effective_elapsed_s": 268.2615309099997, "source": [255, 190], "loss_episode": 1, "heartbeat_gap_s": 82.15780384899972, "outage_after_timeout_s": 77.15780384899972}

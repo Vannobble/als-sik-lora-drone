@@ -208,6 +208,43 @@ class LoRaBeaconTest(unittest.TestCase):
         self.assertEqual(lx.decode_packet(bytes.fromhex(cal[0]["payload_hex"]))["flags"], lx.FLAG_CAL)
         self.assertEqual(b.sent, n_test + 5)
 
+    def make_recovering(self, results, recover):
+        rows, log, it = [], [], iter(results)
+
+        def send(payload):
+            if next(it):
+                return {"tx_done": True, "t_start": 0.0, "t_done": 0.66, "dio0_at_txdone": 1}
+            return {"tx_done": False, "t_start": None, "t_done": None,
+                    "dio0_at_txdone": None, "fault": "radio_reset"}
+        return als_live.LoRaBeacon(send, "trigger", 7, 1.0, Clock(), rows.append,
+                                   recover=recover, on_recovery=log.append), rows, log
+
+    def test_failed_tx_recovers_and_resends_same_seq(self):
+        calls = []
+        b, rows, log = self.make_recovering([False, True, True], lambda: calls.append(1))
+        b._send_one(lx.FLAG_ALS_TRIGGER, (1, 2, 3, 4))
+        b._send_one(lx.FLAG_ALS_TRIGGER, (1, 2, 3, 4))
+        self.assertEqual(len(calls), 1)
+        self.assertEqual([(r["seq"], r["tx_done"], r["tx_attempts"]) for r in rows],
+                         [(0, 1, 2), (1, 1, 1)])
+        self.assertEqual((log[0]["seq"], log[0]["fault"], log[0]["ok"]), (0, "radio_reset", True))
+        self.assertEqual(lx.decode_packet(bytes.fromhex(rows[0]["payload_hex"]))["t_ms"], rows[0]["t_ms"])
+
+    def test_failed_recovery_logged_and_beacon_continues(self):
+        def recover():
+            raise OSError("RegVersion 0x00")
+        b, rows, log = self.make_recovering([False, True], recover)
+        b._send_one(0, (1, 2, 3, 4))
+        b._send_one(0, (1, 2, 3, 4))
+        self.assertEqual([r["tx_done"] for r in rows], [0, 1])
+        self.assertFalse(log[0]["ok"])
+        self.assertIn("0x00", log[0]["error"])
+
+    def test_retry_is_bounded(self):
+        b, rows, log = self.make_recovering([False, False], lambda: None)
+        b._send_one(0, (1, 2, 3, 4))
+        self.assertEqual((rows[0]["tx_done"], rows[0]["tx_attempts"], len(log)), (0, 2, 1))
+
     def test_calibrate_refuses_while_running(self):
         b, _ = self.make("trigger")
         b.start()

@@ -1,0 +1,2 @@
+{"event_id": 1, "epoch": 1795872954.077168, "event": "HEARTBEAT_CONNECTED", "elapsed_s": 0.3121840850000126, "effective_elapsed_s": 0.3121840850000126, "source": [255, 190]}
+{"event_id": 2, "epoch": 1795872963.3140068, "event": "HEARTBEAT_LOST", "elapsed_s": 9.549018767000007, "effective_elapsed_s": 9.472629331999997, "timeout_s": 5.0, "last_heartbeat_elapsed_s": 4.472629331999997, "observed_delay_s": 0.07638943500001005, "loss_episode": 1, "source": [255, 190]}
