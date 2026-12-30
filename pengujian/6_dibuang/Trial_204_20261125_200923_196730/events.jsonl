@@ -1,0 +1,9 @@
+{"elapsed_s": 8.631473900000003, "distance_m": 0.0, "state": "unknown", "phase": "hold", "note": "Menetap 0 m; kondisi belum dinilai", "created_at": "2026-11-25T20:09:31.829125+07:00", "retrospective": false}
+{"elapsed_s": 218.24445358199998, "distance_m": 0.0, "state": "unknown", "phase": "move", "note": "Mulai bergerak dari titik 0 m", "created_at": "2026-11-25T20:13:01.442144+07:00", "retrospective": false}
+{"elapsed_s": 490.94064455499995, "distance_m": 200.0, "state": "unknown", "phase": "hold", "note": "Menetap 200 m; kondisi belum dinilai", "created_at": "2026-11-25T20:17:34.138351+07:00", "retrospective": false}
+{"elapsed_s": 563.785904811, "distance_m": 200.0, "state": "unknown", "phase": "move", "note": "Mulai bergerak dari titik 200 m", "created_at": "2026-11-25T20:18:46.983545+07:00", "retrospective": false}
+{"elapsed_s": 601.9593659899999, "distance_m": 210.0, "state": "unknown", "phase": "hold", "note": "Menetap 210 m; kondisi belum dinilai", "created_at": "2026-11-25T20:19:25.157140+07:00", "retrospective": false}
+{"elapsed_s": 667.555681201, "distance_m": 210.0, "state": "unknown", "phase": "move", "note": "Mulai bergerak dari titik 210 m", "created_at": "2026-11-25T20:20:30.753581+07:00", "retrospective": false}
+{"elapsed_s": 694.5892930499999, "distance_m": 220.0, "state": "unknown", "phase": "hold", "note": "Menetap 220 m; kondisi belum dinilai", "created_at": "2026-11-25T20:20:57.787137+07:00", "retrospective": false}
+{"elapsed_s": 756.537388066, "distance_m": 220.0, "state": "unknown", "phase": "move", "note": "Mulai bergerak dari titik 220 m", "created_at": "2026-11-25T20:21:59.735262+07:00", "retrospective": false}
+{"elapsed_s": 783.6852693779999, "distance_m": 230.0, "state": "unknown", "phase": "hold", "note": "Menetap 230 m; kondisi belum dinilai", "created_at": "2026-11-25T20:22:26.883065+07:00", "retrospective": false}

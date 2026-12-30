@@ -24,27 +24,29 @@ dibuka (`parameter_als_v3.json`, 13 Desember 2026). Hasil C-AND dan Mode B tidak
 | `field_test/lora_rx_gnd/` | Sketsa Arduino Uno + Dragino LoRa Shield (penerima darat) |
 | `field_test/*.json` | Parameter terkunci: `hard_floor_operasional_v2.json`, `parameter_als_v2.json`, `parameter_als_v3.json`, `t0_annotation_v2.json`, `validation_protocol_v2.json` |
 | `field_test/tests/` | Unit test |
-| `field_test/data/` | Rekaman mentah trial yang dipakai di laporan (lihat di bawah) |
+| [`pengujian/`](pengujian/) | **Rekaman mentah (RADIO_STATUS), dipisah per pengujian** |
+| `field_test/data/` | Pintasan jalur lama ke `pengujian/`, dipakai skrip dan disebut di laporan |
 | `field_test/results/` | Analisis & grafik hasil |
 | `logs/` | CSV logger LoRa laptop dan tlog Mission Planner pendukung trial |
 
 ## Data uji yang disertakan
 
-| Sesi | Peran |
+| Folder | Isi |
 |---|---|
-| `20261116_193158_003208`, `20261116_203018_895149`, `20261116_211914_807600` | 3 run pengembangan (penetapan Batas Ambang, OFAT) |
-| `20261117_210914_304614`, `20261118_212420_939770` | 2 run validasi (`results/validation_v2_final`) |
-| `20261124_225951_041041` | Uji LoRa 1 (trial 201), 24 November |
-| `20261125_203538_096598` | Uji 2 trial 208: switching SiK→LoRa oleh ALS live |
-| `20261125_213638_158716` | Trial 209: jalan menjauh tanpa halangan |
-| `20261128_211639_851025`, `20261128_213513_034404` | Trial 227 / 231: terhalang gedung |
-| `20261129_212616_583749`, `20261129_214413_474622` | Trial 236 / 242: simulasi turun lift |
-| `20261128_*`, `20261129_*` | Seluruh rekaman uji skenario trial 210–242, dasar Tabel B.3 dan B.4 |
+| [`pengujian/1_percobaan/`](pengujian/1_percobaan/) | Percobaan 1–3 (16 November 2026), 3 sesi |
+| [`pengujian/2_evaluasi/`](pengujian/2_evaluasi/) | Eval 1–2 (17–18 November 2026), 2 sesi |
+| [`pengujian/3_uji_lora_dan_jarak/`](pengujian/3_uji_lora_dan_jarak/) | Uji LoRa dan jarak (24–25 November 2026), 3 sesi |
+| [`pengujian/4_gedung/`](pengujian/4_gedung/) | Uji gedung (28–29 November 2026), 26 sesi |
+| [`pengujian/5_lift/`](pengujian/5_lift/) | Uji turun lift (29 November 2026), 7 sesi |
+| [`pengujian/6_dibuang/`](pengujian/6_dibuang/) | Sesi yang dibuang menurut Tabel B.1, 5 sesi |
+| [`pengujian/7_desember_tambahan/`](pengujian/7_desember_tambahan/) | Rekaman tambahan 16 dan 19 Desember, tidak dipakai di laporan, 12 sesi |
+
+Data RADIO_STATUS ada di `samples.csv` pada tiap folder sesi. Arti kolomnya ada di [`pengujian/README.md`](pengujian/README.md).
 
 Field `site` "Lapangan Pakisaji" pada `metadata.json` adalah nilai bawaan program, bukan lokasi uji.
 Data mentah tidak diubah; lokasi pengujian dijelaskan pada laporan.
 
-Rekaman lain (uji pendahuluan konfigurasi v1, sesi gagal/dibuang, sintetis, naskah) tidak disertakan.
+Rekaman lain (uji pendahuluan konfigurasi v1, uji coba singkat, sesi cek alat bulan Desember, sintetis, naskah) tidak disertakan.
 
 ## Hasil utama
 

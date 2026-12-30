@@ -1,0 +1,138 @@
+{
+  "elapsed_s": 303.08447299700003,
+  "radio_type": "RADIO_STATUS",
+  "selected_source": [
+    51,
+    68
+  ],
+  "samples": 268,
+  "valid_radio_samples": 268,
+  "messages": {
+    "RADIO": 266,
+    "RADIO_STATUS": 268,
+    "HEARTBEAT": 489,
+    "REQUEST_DATA_STREAM": 132,
+    "TIMESYNC": 24,
+    "COMMAND_LONG": 24,
+    "AUTOPILOT_VERSION_REQUEST": 12
+  },
+  "sources": {
+    "51:68:RADIO": 266,
+    "51:68:RADIO_STATUS": 268,
+    "255:190:HEARTBEAT": 489,
+    "255:190:REQUEST_DATA_STREAM": 132,
+    "255:190:TIMESYNC": 24,
+    "255:190:COMMAND_LONG": 24,
+    "255:190:AUTOPILOT_VERSION_REQUEST": 12
+  },
+  "bad_data": 29,
+  "unknown": 0,
+  "invalid_radio": 0,
+  "parser_errors": 0,
+  "last_radio_age_s": 20.71429656600003,
+  "last_values": {
+    "rssi": 167.0,
+    "remrssi": 159.0,
+    "noise": 56.0,
+    "remnoise": 29.0,
+    "snr_local": 111.0,
+    "snr_remote": 130.0,
+    "snr_local_est_db": 58.42105263157895,
+    "snr_remote_est_db": 68.42105263157895
+  },
+  "last_invalid_reason": "",
+  "last_valid_radio_age_s": 20.71429656600003,
+  "heartbeat": {
+    "status": "CONNECTED",
+    "source": [
+      255,
+      190
+    ],
+    "timeout_s": 5.0,
+    "duplicate_window_s": 0.25,
+    "age_s": 20.196995229000038,
+    "first_heartbeat_elapsed_s": 0.9172427040000173,
+    "last_heartbeat_elapsed_s": 282.887477768,
+    "matched_messages": 489,
+    "accepted_messages": 489,
+    "duplicate_messages": 0,
+    "ignored_messages": 0,
+    "loss_episodes": 1,
+    "recoveries": 1,
+    "gap_stats_s": {
+      "n": 488,
+      "min": 0.0004093830000044818,
+      "p05": 0.0012439384499970175,
+      "median": 0.6063879109999846,
+      "p95": 1.3319309023999863,
+      "max": 10.077465441999948,
+      "mean": 0.5778078587377049
+    },
+    "active_outage_after_timeout_s": null
+  },
+  "max_radio_gap_s": 3.168981500000001,
+  "als_live": {
+    "config": "C-AND",
+    "trigger": {
+      "logical_elapsed_s": 151.436344737,
+      "retro": false,
+      "decision_elapsed_s": 151.437349983
+    },
+    "trigger_cause": {
+      "penyebab": "HARD_FLOOR",
+      "ewma_saja_cukup": false,
+      "hf_saja_cukup": true,
+      "indikator": {
+        "rssi": {
+          "value": 69.0,
+          "ewma_threshold": 53.62,
+          "floor": 77.8,
+          "ewma_bad": false,
+          "hf_bad": true,
+          "bad_oleh": "HF"
+        },
+        "remrssi": {
+          "value": 53.0,
+          "ewma_threshold": 31.6,
+          "floor": 73.4,
+          "ewma_bad": false,
+          "hf_bad": true,
+          "bad_oleh": "HF"
+        },
+        "snr_local": {
+          "value": 16.0,
+          "ewma_threshold": -1.95,
+          "floor": 19.8,
+          "ewma_bad": false,
+          "hf_bad": true,
+          "bad_oleh": "HF"
+        },
+        "snr_remote": {
+          "value": 30.0,
+          "ewma_threshold": 9.28,
+          "floor": 30.0,
+          "ewma_bad": false,
+          "hf_bad": true,
+          "bad_oleh": "HF"
+        }
+      }
+    },
+    "move_elapsed_s": 47.770160987,
+    "base_elapsed_s": 22.30831153600002,
+    "warmup_n": 43,
+    "lora_sent": 152,
+    "lora_cal_sent": 20,
+    "lora_error": null
+  },
+  "ended_at": "2026-12-19T19:35:08.901571+07:00",
+  "error": null,
+  "radio_gap_stats_s": {
+    "n": 267,
+    "min": 0.0015694729999893298,
+    "p05": 0.8188684748999975,
+    "median": 1.0192795650000335,
+    "p95": 1.9383431088999998,
+    "max": 3.168981500000001,
+    "mean": 1.0560122999138577
+  }
+}
