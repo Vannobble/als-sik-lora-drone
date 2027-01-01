@@ -19,7 +19,7 @@ dibuka (`parameter_als_v3.json`, 13 Desember 2026). Hasil C-AND dan Mode B tidak
 
 | Lokasi | Isi |
 |---|---|
-| `src/` | Inti ALS: `ewma.py`, `hard_floor.py`, `decision.py`, `evaluator.py` |
+| `src/` | Inti ALS: `ewma.py`, `hard_floor.py`, `decision.py`, `evaluator.py`. Berkas lain di folder ini adalah demo/prototipe awal (lihat bawah) |
 | `field_test/` | Recorder MAVLink/SiK, ALS live, replay, driver LoRa SX127x (SPI Pi), logger & sinkron jam LoRa |
 | `field_test/lora_rx_gnd/` | Sketsa Arduino Uno + Dragino LoRa Shield (penerima darat) |
 | `field_test/*.json` | Parameter terkunci: `hard_floor_operasional_v2.json`, `parameter_als_v2.json`, `parameter_als_v3.json`, `t0_annotation_v2.json`, `validation_protocol_v2.json` |
@@ -28,6 +28,25 @@ dibuka (`parameter_als_v3.json`, 13 Desember 2026). Hasil C-AND dan Mode B tidak
 | `field_test/data/` | Pintasan jalur lama ke `pengujian/`, dipakai skrip dan disebut di laporan |
 | `field_test/results/` | Analisis & grafik hasil |
 | `logs/` | CSV logger LoRa laptop dan tlog Mission Planner pendukung trial |
+
+## Program yang dipakai saat pengujian
+
+Pengujian dijalankan dengan `field_test.py`, yang membaca data MAVLink asli dari radio SiK lewat
+`/dev/serial0` (57.600 baud, `field_test/settings.json`). Alurnya:
+
+`field_test.py` → `field_test/field_test.py` (perintah) → `field_test/record.py` (baca serial dan parsing
+`RADIO_STATUS`) → `field_test/als_live.py` (keputusan dan LoRa) → `src/evaluator.py` (EWMA, Batas Ambang, voting).
+
+| Perintah | Mode LoRa | Nomor trial | Kegunaan |
+|---|---|---|---|
+| `python3 field_test.py uji1` | `beacon`: memancar sejak awal | 101, 102, ... | Uji jangkauan LoRa |
+| `python3 field_test.py uji2` | `trigger`: diam sampai ALS memicu | 201, 202, ... | Uji switching; dipakai pada trial 201–242 |
+
+Keduanya diatur oleh `UJI_SHORTCUTS` di `field_test/field_test.py`.
+
+`src/main.py`, `src/config.py`, `src/data_source.py`, dan `src/mavlink_reader.py` adalah demo/prototipe awal untuk
+mencoba alur program tanpa perangkat, karena itu `DATA_SOURCE` bernilai `"simulator"`. Berkas tersebut dan nilai di
+`src/config.py` **tidak dipakai saat pengambilan data maupun analisis**.
 
 ## Data uji yang disertakan
 
@@ -54,14 +73,14 @@ Rekaman lain (uji pendahuluan konfigurasi v1, uji coba singkat, sesi cek alat bu
 - `field_test/results/sweep_ofat_v2_dev_v1/` — sweep OFAT parameter EWMA
 - `field_test/results/validation_v2_final/REPORT.md` — validasi 9 konfigurasi (sebelum penyeragaman β)
 - `field_test/results/replay_beta010_20261213/hasil.json` — hasil replay dengan β 0,10 untuk semua konfigurasi EWMA
-- `field_test/results/pembanding_semua_konfigurasi_20261229/` — pembanding konfigurasi pada trial 210–242 (Tabel B.4), disusun sesudah pengujian
+- `field_test/results/pembanding_semua_konfigurasi_20261229/` — pembanding konfigurasi pada trial 209–242 (Tabel B.4: 27 rekaman, 15 LOST; C-AND aktif sebelum LOST pada 12 dari 15), disusun sesudah pengujian
 - `field_test/results/grafik_bab6_20261201/REPORT.md` — jawaban rumusan masalah (set Bab 6)
 - `field_test/results/grafik_batas_ambang_20261203/` — grafik final
 - `field_test/results/contoh_hitung_20261201/` — contoh perhitungan dari data asli
 
 ## Perubahan kode sesudah pengujian
 
-Pada 11 dari 22 rekaman 28–29 November yang memicu ALS, modul LoRa bermasalah saat memancar.
+Pada 11 dari 23 rekaman uji skenario 25–29 November yang memicu ALS, modul LoRa bermasalah saat memancar.
 Pemulihan otomatis (pemeriksaan mode radio dan durasi pancar, reset, lalu satu kali kirim ulang) ditambahkan
 pada 29 Desember 2026 di `lora_sx127x.py`, `als_live.py`, dan `record.py`. Kode ini **dibuat sesudah
 pengujian dan tidak dipakai saat pengambilan data**. Deteksi reset dan pemulihannya sudah diperiksa pada

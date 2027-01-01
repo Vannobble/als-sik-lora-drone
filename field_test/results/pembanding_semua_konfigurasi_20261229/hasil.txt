@@ -1,3 +1,4 @@
+209	439.5	MISS	174.1	84.0	82.0	82.0	84.0	84.0
 210	165.4	telat	MISS	MISS	MISS	telat	telat	MISS
 211	47.7	MISS	MISS	MISS	MISS	MISS	MISS	MISS
 212	438.5	12.7	10.6	7.8	telat	12.7	diam	10.6
@@ -24,12 +25,12 @@
 238	139.9	MISS	6.5	5.5	1.0	1.0	18.4	2.2
 241	188.6	MISS	9.5	4.9	4.9	4.9	20.6	4.9
 242	91.2	21.9	16.9	11.9	5.0	21.9	32.8	16.9
-tidak ketemu [] n 26 LOST 14
+tidak ketemu [] n 27 LOST 15
 kolom ['A-AND', 'B-OR', 'B-MAJORITY', 'B-AND', 'C-AND', 'C-MAJORITY', 'RSSI']
-A-AND {'diam': 5, 'tanpaLOST': 5, 'telat': 1, 'miss': 9, 'sebelumLOST': 4, 'sebelumHB': 4, 'sebelumMark': 0} [11.4, 12.7, 21.9, 21.9]
-B-OR {'diam': 0, 'tanpaLOST': 3, 'telat': 0, 'miss': 2, 'sebelumLOST': 12, 'sebelumHB': 12, 'sebelumMark': 0} [6.5, 8.5, 9.5, 10.6, 10.8, 13.1, 13.9, 14.8, 16.9, 23.6, 41.5, 94.6]
-B-MAJORITY {'diam': 0, 'tanpaLOST': 1, 'telat': 2, 'miss': 2, 'sebelumLOST': 10, 'sebelumHB': 8, 'sebelumMark': 0} [2.8, 4.9, 5.2, 5.5, 7.3, 7.8, 11.9, 16.7, 27.1, 29.3]
-B-AND {'diam': 0, 'tanpaLOST': 0, 'telat': 3, 'miss': 3, 'sebelumLOST': 8, 'sebelumHB': 2, 'sebelumMark': 0} [0.4, 1.0, 1.6, 2.9, 4.9, 5.0, 5.2, 5.5]
-C-AND {'diam': 5, 'tanpaLOST': 5, 'telat': 1, 'miss': 2, 'sebelumLOST': 11, 'sebelumHB': 6, 'sebelumMark': 0} [0.4, 1.0, 1.6, 2.9, 4.9, 5.2, 5.5, 11.4, 12.7, 21.9, 21.9]
-C-MAJORITY {'diam': 6, 'tanpaLOST': 7, 'telat': 1, 'miss': 1, 'sebelumLOST': 11, 'sebelumHB': 10, 'sebelumMark': 0} [2.8, 7.3, 12.5, 16.7, 18.4, 20.6, 23.9, 27.1, 29.3, 32.8, 97.9]
-RSSI {'diam': 0, 'tanpaLOST': 2, 'telat': 1, 'miss': 3, 'sebelumLOST': 10, 'sebelumHB': 5, 'sebelumMark': 0} [0.4, 2.2, 2.8, 4.5, 4.9, 5.2, 10.6, 10.8, 16.9, 27.1]
+A-AND {'diam': 5, 'tanpaLOST': 5, 'telat': 1, 'miss': 10, 'sebelumLOST': 4, 'sebelumHB': 4, 'sebelumMark': 0} [11.4, 12.7, 21.9, 21.9]
+B-OR {'diam': 0, 'tanpaLOST': 3, 'telat': 0, 'miss': 2, 'sebelumLOST': 13, 'sebelumHB': 13, 'sebelumMark': 0} [6.5, 8.5, 9.5, 10.6, 10.8, 13.1, 13.9, 14.8, 16.9, 23.6, 41.5, 94.6, 174.1]
+B-MAJORITY {'diam': 0, 'tanpaLOST': 1, 'telat': 2, 'miss': 2, 'sebelumLOST': 11, 'sebelumHB': 9, 'sebelumMark': 0} [2.8, 4.9, 5.2, 5.5, 7.3, 7.8, 11.9, 16.7, 27.1, 29.3, 84.0]
+B-AND {'diam': 0, 'tanpaLOST': 0, 'telat': 3, 'miss': 3, 'sebelumLOST': 9, 'sebelumHB': 3, 'sebelumMark': 0} [0.4, 1.0, 1.6, 2.9, 4.9, 5.0, 5.2, 5.5, 82.0]
+C-AND {'diam': 5, 'tanpaLOST': 5, 'telat': 1, 'miss': 2, 'sebelumLOST': 12, 'sebelumHB': 7, 'sebelumMark': 0} [0.4, 1.0, 1.6, 2.9, 4.9, 5.2, 5.5, 11.4, 12.7, 21.9, 21.9, 82.0]
+C-MAJORITY {'diam': 6, 'tanpaLOST': 7, 'telat': 1, 'miss': 1, 'sebelumLOST': 12, 'sebelumHB': 11, 'sebelumMark': 0} [2.8, 7.3, 12.5, 16.7, 18.4, 20.6, 23.9, 27.1, 29.3, 32.8, 84.0, 97.9]
+RSSI {'diam': 0, 'tanpaLOST': 2, 'telat': 1, 'miss': 3, 'sebelumLOST': 11, 'sebelumHB': 6, 'sebelumMark': 0} [0.4, 2.2, 2.8, 4.5, 4.9, 5.2, 10.6, 10.8, 16.9, 27.1, 84.0]

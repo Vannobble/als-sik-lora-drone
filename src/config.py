@@ -1,6 +1,8 @@
 """
 config.py
-Konfigurasi terpusat untuk seluruh pipeline ALS.
+Konfigurasi DEMO src/main.py (prototipe awal). TIDAK dipakai saat pengujian lapangan:
+pengujian memakai field_test.py + field_test/settings.json (data MAVLink asli dari SiK),
+dengan parameter terkunci di field_test/parameter_als_v2.json dan hard_floor_operasional_v2.json.
 
 Jangan hard-code nilai konfigurasi di file lain -- semua parameter yang
 mungkin berubah (serial, threshold, mode) harus lewat file ini.

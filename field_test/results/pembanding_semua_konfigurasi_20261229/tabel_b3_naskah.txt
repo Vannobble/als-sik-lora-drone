@@ -1,10 +1,11 @@
+| 209 | 25 Nov | 149,7 | 357,5 | 439,5 | sebelum LOST (lead 82,0 s) | jalan menjauh; disajikan pada Bab 6 sebagai Jarak
 | 210 | 28 Nov | 99,2 | 172,7 | 165,4 | sesudah LOST | LOST ketika sinyal masih kuat (RSSI sekitar 175); pemancar LoRa gagal
 | 211 | 28 Nov | 22,1 | – | 47,7 | MISS | LOST ketika sinyal masih kuat (RSSI sekitar 160)
-| 212 | 28 Nov | 331,4 | 425,8 | 438,5 | sebelum LOST (lead 12,6 s) | pemancar LoRa gagal
+| 212 | 28 Nov | 331,4 | 425,8 | 438,5 | sebelum LOST (lead 12,6 s) | pemancar LoRa berhenti sesudah 82 paket
 | 213 | 28 Nov | 151,9 | 152,1 | – | alarm saat diam di 0 m | paruh kedua warm-up; pemancar LoRa gagal
 | 214 | 28 Nov | – | – | – | tidak dimulai | dihentikan sebelum mulai bergerak
-| 215 | 28 Nov | 60,5 | 148,2 | 170,1 | sebelum LOST (lead 21,9 s) | pemancar LoRa gagal
-| 216 | 28 Nov | 52,5 | 52,6 | – | alarm saat diam di 0 m | paruh kedua warm-up; pemancar LoRa gagal
+| 215 | 28 Nov | 60,5 | 148,2 | 170,1 | sebelum LOST (lead 21,9 s) | sampel RF valid baru ada sejak 145,3 s, sesudah mulai bergerak, sehingga tanpa warm-up; trigger EWMA pada sampel ke-4; pemancar LoRa gagal
+| 216 | 28 Nov | 52,5 | 52,6 | – | alarm saat diam di 0 m | paruh kedua warm-up; pemancar LoRa berhenti sesudah 1 paket
 | 217 | 28 Nov | 78,2 | 78,3 | – | alarm saat diam di 0 m | paruh kedua warm-up
 | 218 | 28 Nov | – | – | – | tidak dimulai | dihentikan sebelum mulai bergerak
 | 219 | 28 Nov | 78,3 | 79,8 | – | terpicu, tanpa LOST | tanpa mark kejadian
@@ -15,7 +16,7 @@
 | 224 | 28 Nov | 108,0 | 108,2 | – | alarm saat diam di 0 m | paruh kedua warm-up
 | 225 | 28 Nov | 42,3 | 190,7 | 191,1 | sebelum LOST (lead 0,4 s) | trigger 4,6 s sesudah heartbeat terakhir; pemancar LoRa gagal
 | 226 | 28 Nov | – | – | – | tidak dimulai | dihentikan sebelum mulai bergerak
-| 227 | 28 Nov | 39,5 | 168,7 | 171,6 | sebelum LOST (lead 2,8 s) | LOST singkat 81,4 s sebelum mark kejadian; disajikan pada Bab 6 sebagai Gedung 2
+| 227 | 28 Nov | 39,5 | 168,7 | 171,6 | sebelum LOST (lead 2,8 s) | LOST singkat 81,4 s sebelum mark kejadian; disajikan pada Bab 6 sebagai Gedung 2; pemancar LoRa berhenti sesudah 101 paket
 | 228 | 28 Nov | – | – | – | tidak dimulai | dihentikan sebelum mulai bergerak
 | 229 | 28 Nov | 25,6 | 33,6 | – | terpicu, tanpa LOST | antena sengaja dicabut (gangguan buatan)
 | 230 | 28 Nov | – | – | – | tidak dimulai | dihentikan sebelum mulai bergerak

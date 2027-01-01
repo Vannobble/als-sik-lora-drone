@@ -1,3 +1,5 @@
+"""Tabel B.4: pembanding konfigurasi pada seluruh uji skenario 25-29 November (trial 209-242).
+Jalankan dari root repo: python field_test/results/pembanding_semua_konfigurasi_20261229/bandingkan.py"""
 import json,csv,sys,glob,os,re
 sys.path[:0]=['.','field_test']
 from pathlib import Path
@@ -6,7 +8,7 @@ from als_live import load_locked_config
 f=lambda s: None if s.strip() in('–','') else float(s.replace(',','.'))
 B={}
 for l in open('field_test/results/pembanding_semua_konfigurasi_20261229/tabel_b3_naskah.txt'):
-    m=re.match(r'\| (2\d\d) \| 2[89] Nov \| ([^|]+)\| ([^|]+)\| ([^|]+)\| ([^|]+)\|',l)
+    m=re.match(r'\| (2\d\d) \| 2[589] Nov \| ([^|]+)\| ([^|]+)\| ([^|]+)\| ([^|]+)\|',l)
     if m: B[int(m[1])]=(f(m[2]),f(m[3]),f(m[4]),m[5].strip())
 def jl(p):
     o=[]
@@ -18,7 +20,8 @@ def jl(p):
 C=['A-AND','B-OR','B-MAJORITY','B-AND','C-AND','C-MAJORITY','RSSI']
 T={c:dict(diam=0,tanpaLOST=0,telat=0,miss=0,sebelumLOST=0,sebelumHB=0,sebelumMark=0) for c in C}
 seen=set();lead={c:[] for c in C}
-for d in sorted(glob.glob('field_test/data/2026112[89]_*')):
+# 25 Nov: trial 209 (Jarak), satu-satunya uji skenario hari itu; trial lain disaring oleh tabel
+for d in sorted(glob.glob('field_test/data/2026112[589]_*')):
     ev=jl(d+'/als_live.jsonl'); st=next((e for e in ev if e['event']=='START'),{}); a=next((e for e in ev if e['event']=='ARMED'),None)
     tr=st.get('lora_trial')
     if tr not in B or B[tr][0] is None: continue

@@ -1,5 +1,7 @@
 """
 data_source.py
+Bagian dari DEMO src/main.py; pengujian lapangan membaca MAVLink asli lewat field_test/record.py.
+
 Interface abstrak sumber data ALS + implementasi simulator.
 
 Semua konsumer (main.py, signal_processor.py, dst) hanya boleh bergantung
